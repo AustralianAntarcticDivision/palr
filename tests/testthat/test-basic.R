@@ -47,6 +47,18 @@ test_that("image pal", {
   expect_length(palr:::.ace_colmap(), 3)
 })
 
+test_that("image_pal includes lowest break and excludes out-of-range values", {
+  cols <- image_pal(volcano, breaks = c(94L, 150, 170, 195),
+                    col = c("black", "firebrick", "white"))
+  expect_false(anyNA(cols))
+  expect_setequal(unique(cols), c("#000000", "#B22222", "#FFFFFF"))
+
+  expect_identical(
+    image_pal(c(2, 3, 5, 6, 7, 8, NA), breaks = c(3, 5, 7), col = c("black", "white")),
+    c(NA, "#000000", "#000000", "#FFFFFF", "#FFFFFF", NA, NA)
+  )
+})
+
 test_that("image raster and stars", {
   skip_on_cran()
   skip_if_not_installed("raster")
