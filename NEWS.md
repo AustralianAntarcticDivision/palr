@@ -3,6 +3,16 @@
 * `image_pal()` now includes the lowest value in breaks, matching
     graphics::image() (#14, thanks @M-Colley). 
 
+* `image_raster()` and `image_stars()` now return 4 channels (RGBA) when the
+ colours include transparency, and `image_pal()` keeps transparency in `col`
+ when `breaks` is used (#10).
+
+* `image_pal()` gains argument `native` to return a 'nativeRaster' from matrix
+ input (#15).
+
+* New function `mesh_pal()` to colour the vertices, faces, or edges of a mesh3d
+ object, using the same colour mapping as `image_pal()` (#8).
+
 # palr 0.5.0
 
 * Fixed a long-standing bug in `sst_pal()`, `chl_pal()`, `ice_pal()`, and
