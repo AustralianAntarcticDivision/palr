@@ -46,6 +46,8 @@ rasterImage(), textures, or export.
   [`image_raster()`](https://australianantarcticdivision.github.io/palr/reference/image_pal.md)
   [`image_stars()`](https://australianantarcticdivision.github.io/palr/reference/image_pal.md)
   : Map data values to colours
+- [`mesh_pal()`](https://australianantarcticdivision.github.io/palr/reference/mesh_pal.md)
+  : Map mesh values to colours
 
 ## Stretching
 

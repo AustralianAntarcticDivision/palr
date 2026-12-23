@@ -8,7 +8,7 @@ ignored.
 ## Usage
 
 ``` r
-image_pal(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
+image_pal(x, col, ..., breaks = NULL, n = NULL, zlim = NULL, native = FALSE)
 
 image_raster(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 
@@ -44,11 +44,17 @@ image_stars(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
   numeric range to clamp values to an absolute scale (ignored if
   \`breaks\` is set)
 
+- native:
+
+  if \`TRUE\` return a 'nativeRaster' (\`x\` must be a matrix), default
+  is \`FALSE\`
+
 ## Value
 
-for \`image_pal()\` a vector of hex colours, for \`image_raster\` and
-\`image_stars\` a raster or stars object with 3 channel RGB (range
-0,255)
+for \`image_pal()\` a vector of hex colours (or a 'nativeRaster' if
+\`native = TRUE\`), for \`image_raster\` and \`image_stars\` a raster or
+stars object with 3 channel RGB, or 4 channel RGBA if the colours
+include transparency (range 0,255)
 
 ## Details
 
@@ -64,6 +70,18 @@ this is the only way to do it currently. It's also useful in other
 situations, for controlling exactly the kind of plots we can achieve and
 for exporting to image formats such as 'GeoTIFF' or 'PNG'.
 
+If any of the colours in the palette are not fully opaque then
+\`image_raster()\` and \`image_stars()\` return 4 channels (RGBA) rather
+than 3, and missing values (or those outside \`breaks\` or \`zlim\`) are
+fully transparent.
+
+With \`native = TRUE\` \`image_pal()\` returns a 'nativeRaster', a
+compact form that is fast to plot with \[graphics::rasterImage()\] or
+\[grid::grid.raster()\] and can be written by 'png'. In this case \`x\`
+must be a matrix, and is oriented in the way that \`rasterImage()\` does
+it, the first row of the matrix is the top row of the image (not the
+orientation used by \`image()\`). Missing values are transparent.
+
 ## Examples
 
 ``` r
@@ -71,4 +89,9 @@ vals <- sort(rnorm(100))
 cols <- image_pal(vals, zlim = c(-2.4, .5))
 plot(vals, col = cols); abline(h = .5)
 points(vals, pch  = ".") ## zlim excluded some of the range
+
+
+im <- image_pal(volcano, native = TRUE)
+plot(NA, xlim = c(0, ncol(volcano)), ylim = c(0, nrow(volcano)), asp = 1)
+rasterImage(im, 0, 0, ncol(volcano), nrow(volcano))
 ```
