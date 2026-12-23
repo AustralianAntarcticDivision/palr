@@ -5,7 +5,7 @@
 \alias{stretch_log}
 \alias{stretch_sqrt}
 \alias{stretch_histeq}
-\title{Stretch numeric values to [0, 1]}
+\title{Stretch numeric values to the range 0 to 1}
 \usage{
 stretch_linear(x, low = 0.02, high = 0.98, lim = NULL)
 
@@ -22,38 +22,38 @@ stretch_histeq(x, n = 256)
 98th percentiles), ignored if 'lim' is set}
 
 \item{lim}{optional absolute clip bounds in data units, a range like
-'c(0, 3000)' (for `stretch_log()` and `stretch_sqrt()` this is given on
+'c(0, 3000)' (for \code{stretch_log()} and \code{stretch_sqrt()} this is given on
 the original data scale and transformed internally)}
 
-\item{offset}{numeric offset added before the log or sqrt transform. If `NULL`
+\item{offset}{numeric offset added before the log or sqrt transform. If \code{NULL}
 (default), auto-detected so that all values are non-negative.}
 
 \item{n}{number of bins for histogram equalisation (default 256)}
 }
 \value{
 numeric vector, matrix, or array matching the input, with values in
- [0, 1] (NA where input was not finite)
+the range 0 to 1 (NA where input was not finite)
 }
 \description{
 A family of contrast-stretch functions that rescale numeric vectors,
 matrices, or arrays to the unit interval. These are the data-normalization
-step that naturally precedes colour mapping with [d_pal()], [image_pal()],
-or [image_hex()]. Dimensions of the input are preserved, so a stretched
+step that naturally precedes colour mapping with \code{\link[=d_pal]{d_pal()}}, \code{\link[=image_pal]{image_pal()}},
+or \code{\link[=image_hex]{image_hex()}}. Dimensions of the input are preserved, so a stretched
 matrix can go straight to an image plot.
 }
 \details{
-`stretch_linear()` clips to quantile bounds then linearly rescales, this is
+\code{stretch_linear()} clips to quantile bounds then linearly rescales, this is
 the workhorse default.
 
-`stretch_log()` applies `log1p` after shifting values to be non-negative,
+\code{stretch_log()} applies \code{log1p} after shifting values to be non-negative,
 then linearly rescales. Useful for data with high dynamic range (e.g.
 overview-resolution satellite imagery where integer counts span several
 orders of magnitude).
 
-`stretch_sqrt()` applies square-root after shifting, gentler compression
+\code{stretch_sqrt()} applies square-root after shifting, gentler compression
 than log, a good middle ground.
 
-`stretch_histeq()` maps values to their empirical quantile rank, producing
+\code{stretch_histeq()} maps values to their empirical quantile rank, producing
 an approximately uniform distribution. Good for scenes with detail in both
 deep shadow and bright areas simultaneously.
 
@@ -64,7 +64,7 @@ fixes the mapping so that it is stable across tiles and timesteps (no seams
 in mosaics, no flicker in animations). When 'lim' is set the quantile
 arguments are ignored.
 
-Values that stretch outside [0, 1] are clamped. Non-finite input values
+Values that stretch outside 0 to 1 are clamped. Non-finite input values
 (NA, NaN) are returned as NA; constant input maps to 0.5.
 
 For multi-band data (e.g. RGB), apply per-band for maximum per-channel

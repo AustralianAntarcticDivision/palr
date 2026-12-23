@@ -21,26 +21,26 @@ image_stars(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 
 \item{breaks}{optionally used to specify colour mapping}
 
-\item{n}{optionally used to specify density of colours from `col` (ignored if `breaks` is set)}
+\item{n}{optionally used to specify density of colours from \code{col} (ignored if \code{breaks} is set)}
 
-\item{zlim}{numeric range to clamp values to an absolute scale (ignored if `breaks` is set)}
+\item{zlim}{numeric range to clamp values to an absolute scale (ignored if \code{breaks} is set)}
 
-\item{native}{if `TRUE` return a 'nativeRaster' (`x` must be a matrix), default is `FALSE`}
+\item{native}{if \code{TRUE} return a 'nativeRaster' (\code{x} must be a matrix), default is \code{FALSE}}
 }
 \value{
-for `image_pal()` a vector of hex colours (or a 'nativeRaster' if `native = TRUE`), for
-`image_raster` and `image_stars` a raster or stars object with 3 channel RGB, or 4 channel RGBA if the
+for \code{image_pal()} a vector of hex colours (or a 'nativeRaster' if \code{native = TRUE}), for
+\code{image_raster} and \code{image_stars} a raster or stars object with 3 channel RGB, or 4 channel RGBA if the
 colours include transparency (range 0,255)
 }
 \description{
-If no `col` is provided, the default image palette is used. The density
-can be controlled with `n` and the mapping  with the optional
-`breaks`. If `breaks` is included as well as `n`, `n` is ignored.
+If no \code{col} is provided, the default image palette is used. The density
+can be controlled with \code{n} and the mapping  with the optional
+\code{breaks}. If \code{breaks} is included as well as \code{n}, \code{n} is ignored.
 }
 \details{
-The function `image_pal()` only returns hex character string colours. The function
-`image_raster()` will map a raster of numeric values to an RGB 3-layer (channel) raster brick, and
-`image_stars()` similarly for a 3-dimensional stars object.
+The function \code{image_pal()} returns hex character string colours (see below for \code{native}). The function
+\code{image_raster()} will map a raster of numeric values to an RGB 3-layer (channel) raster brick, and
+\code{image_stars()} similarly for a 3-dimensional stars object.
 
 Please note that the expansion to 3-channels is a fairly wasteful thing to do, the overall data is expanded
 from a single layer to three but this faciliates a specific task of creating
@@ -48,14 +48,14 @@ textures for 3D mapping, and this is the only way to do it currently. It's also 
 other situations, for controlling exactly the kind of plots we can achieve and for exporting
 to image formats such as 'GeoTIFF' or 'PNG'.
 
-If any of the colours in the palette are not fully opaque then `image_raster()` and `image_stars()`
-return 4 channels (RGBA) rather than 3, and missing values (or those outside `breaks` or `zlim`)
+If any of the colours in the palette are not fully opaque then \code{image_raster()} and \code{image_stars()}
+return 4 channels (RGBA) rather than 3, and missing values (or those outside \code{breaks} or \code{zlim})
 are fully transparent.
 
-With `native = TRUE` `image_pal()` returns a 'nativeRaster', a compact form that is fast to plot with
-[graphics::rasterImage()] or [grid::grid.raster()] and can be written by 'png'. In this case `x` must be a
-matrix, and is oriented in the way that `rasterImage()` does it, the first row of the matrix is
-the top row of the image (not the orientation used by `image()`). Missing values are transparent.
+With \code{native = TRUE} \code{image_pal()} returns a 'nativeRaster', a compact form that is fast to plot with
+\code{\link[graphics:rasterImage]{graphics::rasterImage()}} or \code{\link[grid:grid.raster]{grid::grid.raster()}} and can be written by 'png'. In this case \code{x} must be a
+matrix, and is oriented in the way that \code{rasterImage()} does it, the first row of the matrix is
+the top row of the image (not the orientation used by \code{image()}). Missing values are transparent.
 }
 \examples{
 vals <- sort(rnorm(100))

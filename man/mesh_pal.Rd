@@ -24,11 +24,11 @@ mesh_pal(
 
 \item{breaks}{optionally used to specify colour mapping}
 
-\item{n}{optionally used to specify density of colours from `col` (ignored if `breaks` is set)}
+\item{n}{optionally used to specify density of colours from \code{col} (ignored if \code{breaks} is set)}
 
-\item{zlim}{numeric range to clamp values to an absolute scale (ignored if `breaks` is set)}
+\item{zlim}{numeric range to clamp values to an absolute scale (ignored if \code{breaks} is set)}
 
-\item{meshColor}{one of "vertices", "faces", or "edges", if `NULL` the value
+\item{meshColor}{one of "vertices", "faces", or "edges", if \code{NULL} the value
 stored in the mesh is used, or "vertices" if there isn't one}
 
 \item{pal_dim}{the coordinate to map to colour, 1, 2, or 3 for x, y, or z}
@@ -38,25 +38,26 @@ vector of hex colours
 }
 \description{
 Colours for the elements of a mesh, using the same colour mapping as
-[image_pal()]. By default this is by the z coordinate, use `pal_dim` to choose
+\code{\link[=image_pal]{image_pal()}}. By default this is by the z coordinate, use \code{pal_dim} to choose
 another.
 }
 \details{
 The input is a 'mesh3d' object as used by the 'rgl' package, a list with
-vertices `vb` and any of the indexes `ip` (points), `is` (segments),
-`it` (triangles), and `ib` (quads). The number and order of colours matches
+vertices \code{vb} and any of the indexes \code{ip} (points), \code{is} (segments),
+\code{it} (triangles), and \code{ib} (quads). The number and order of colours matches
 the 'rgl' definition of 'meshColor':
-
-- "vertices", one colour for each vertex (column of `vb`)
-- "faces", one colour for each point, segment, triangle, and quad (in that order)
-- "edges", one colour for each segment, the 3 edges of each triangle, and
- the 4 edges of each quad (in that order)
+\itemize{
+\item "vertices", one colour for each vertex (column of \code{vb})
+\item "faces", one colour for each point, segment, triangle, and quad (in that order)
+\item "edges", one colour for each segment, the 3 edges of each triangle, and
+the 4 edges of each quad (in that order)
+}
 
 The value of a face or an edge is the mean of its vertices.
 
 Note that 'rgl' (at least version 1.3.36) applies "edges" colours to each end of
 each edge, rather than to each edge as documented. To get one colour per edge
-with `rgl::wire3d()` use `rep(cols, each = 2)`, this works for a mesh with only
+with \code{rgl::wire3d()} use \code{rep(cols, each = 2)}, this works for a mesh with only
 one type of primitive (triangles or quads, not both).
 }
 \examples{

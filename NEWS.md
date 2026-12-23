@@ -13,6 +13,10 @@
 * New function `mesh_pal()` to colour the vertices, faces, or edges of a mesh3d
  object, using the same colour mapping as `image_pal()` (#8).
 
+* Help pages are now rendered from markdown, so links, lists and code are
+ formatted properly. Improved the documentation of the example data and the
+ absolute palettes, and added new functions to the README and vignette.
+
 # palr 0.5.0
 
 * Fixed a long-standing bug in `sst_pal()`, `chl_pal()`, `ice_pal()`, and

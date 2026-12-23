@@ -3,7 +3,7 @@
 \name{chl_pal}
 \alias{chl_pal}
 \alias{chlPal}
-\title{Ocean colour colours for chlorophyll-a.}
+\title{Ocean colour palette for chlorophyll-a}
 \usage{
 chl_pal(x, palette = FALSE, alpha = 1)
 
@@ -33,14 +33,17 @@ and these are returned. If \code{x} is missing and \code{palette}
 is \code{FALSE} then a function is returned that will generate n
 evenly spaced colours from the palette, as per
 \code{\link{colorRampPalette}}.
+
+Data are chlorophyll-a concentration in mg/m^3, and the breaks are not evenly spaced
+(they are close to logarithmic).
 }
 \examples{
-## just get a small number of evenly space colours
+## just get a small number of evenly spaced colours
 plot(1:10, col = chl_pal(10))
 ## store the full palette and work with values and colours
 pal <- chl_pal(palette = TRUE)
 ## the standard full palette
-image(chl, breaks = pal$breaks, col = pal$cols[-1])
+image(t(chl[nrow(chl):1, ]), breaks = pal$breaks, col = pal$cols[-1])
 }
 \references{
 Derived from a file once found at 'http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt'
