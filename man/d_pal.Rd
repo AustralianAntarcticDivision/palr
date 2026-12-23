@@ -21,10 +21,10 @@ character string of hex colours
 Scales input data to the palette, so that colour is mapped linearly to the range of values.
 }
 \details{
-Default palette 'pal' is the 'viridis' colours of [grDevices::hcl.colors()], and may be literal colour values
+Default palette 'pal' is the 'viridis' colours of \code{\link[grDevices:hcl.colors]{grDevices::hcl.colors()}}, and may be literal colour values
 or a function.
 
-[data_pal()] is an alias of [d_pal()].
+\code{\link[=data_pal]{data_pal()}} is an alias of \code{\link[=d_pal]{d_pal()}}.
 }
 \examples{
 plot(1:100, col = d_pal(1:100))

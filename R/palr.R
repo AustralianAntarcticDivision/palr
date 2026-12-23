@@ -236,13 +236,13 @@ structure(list(V1 = c(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 
 
-#' Colour to hex conversion.
+#' Colour to hex conversion
 #'
 #' Create colours from colour names in one easy step.
 #'
 #'
 #' @param x vector of colour names or hex strings
-#' @param alpha optional transparency value in [0,1], can be per colour in \code{x}
+#' @param alpha optional transparency value from 0 to 1, can be per colour in \code{x}
 #'
 #' @return character string of hex colours
 #' @export
@@ -326,16 +326,23 @@ col2hex <- function(x, alpha = 1) {
 #' Colours for sea ice.
 #'
 #' The palette functions operate in 3 modes:
-#' 1) n colours - Pal(6) - returns 6 colours from the palette
-#' 2) data      - Pal(c(10, 50, 100)) - return colours for 3 ice concentrations
-#' 3) palette   - Pal(palette = TRUE) - return the full palette and breaks
+#'
+#' - n colours, `ice_pal(6)` returns 6 colours from the palette
+#' - data, `ice_pal(c(10, 50, 100))` returns colours for 3 ice concentrations
+#' - palette, `ice_pal(palette = TRUE)` returns the full palette and breaks
+#'
+#' A single number is always 'n colours', so to get the colour of one data value use
+#' the palette and breaks. With no arguments a function to generate n colours is returned.
+#'
+#' Data are sea ice concentration in percent, from 0 to 100, values outside that range
+#' get the end colours.
 #' @param x a vector of data values or a single num (n)
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param alpha value in 0,1 to specify opacity
 #' @param ... currently ignored
 #' @param amsre use old AMSRE colours (`FALSE` by default)
-#' @references amsre colours derived from 'http://www.iup.uni-bremen.de/seaice/amsr/'.,
-#'  nsidc colours extracted in data-raw/.
+#' @references AMSRE colours derived from 'http://www.iup.uni-bremen.de/seaice/amsr/',
+#'  NSIDC colours (the default) extracted from the NSIDC GeoTIFF colour table in data-raw/.
 #' @return colours, palette, or function, see Details
 #' @export
 #' @examples
@@ -345,8 +352,7 @@ col2hex <- function(x, alpha = 1) {
 #'     package = "palr", mustWork = TRUE)
 #' r <- raster::raster(nsidcfile) 
 #' icp <- ice_pal(palette = TRUE)
-#' ## The AMSR colours
-#' raster::plot(r, col = icp$col, zlim = range(icp$breaks),
+#' raster::plot(r, col = icp$cols, zlim = range(icp$breaks),
 #' main = sprintf("NSIDC ice %s", format(raster::getZ(r))))
 #' }
 #' }
@@ -375,7 +381,19 @@ icePal <- function(x, palette = FALSE, alpha = 1, ...) {
 
 #' SST colours
 #'
-#' @title SST colours
+#' Colours for sea surface temperature.
+#'
+#' The palette functions operate in 3 modes:
+#'
+#' - n colours, `sst_pal(6)` returns 6 colours from the palette
+#' - data, `sst_pal(c(0, 10, 20))` returns colours for 3 temperatures
+#' - palette, `sst_pal(palette = TRUE)` returns the full palette and breaks
+#'
+#' A single number is always 'n colours', so to get the colour of one data value use
+#' the palette and breaks. With no arguments a function to generate n colours is returned.
+#'
+#' Data are temperature in degrees Celsius, the palette is from -2 to 46 and values outside
+#' that range get the end colours.
 #' @param x a vector of data values or a single number
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param alpha value in 0,1 to specify opacity
@@ -458,7 +476,10 @@ sstPal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' is \code{FALSE} then a function is returned that will generate n
 #' evenly spaced colours from the palette, as per
 #' \code{\link{colorRampPalette}}.
-#' @title Ocean colour colours for chlorophyll-a.
+#'
+#' Data are chlorophyll-a concentration in mg/m^3, and the breaks are not evenly spaced
+#' (they are close to logarithmic).
+#' @title Ocean colour palette for chlorophyll-a
 #' @param x a vector of data values or a single number
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param ... currently unused
@@ -467,12 +488,12 @@ sstPal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' @return colours, palette, or function, see Details
 #' @export
 #' @examples
-#' ## just get a small number of evenly space colours
+#' ## just get a small number of evenly spaced colours
 #' plot(1:10, col = chl_pal(10))
 #' ## store the full palette and work with values and colours
 #' pal <- chl_pal(palette = TRUE)
 #' ## the standard full palette
-#' image(chl, breaks = pal$breaks, col = pal$cols[-1])
+#' image(t(chl[nrow(chl):1, ]), breaks = pal$breaks, col = pal$cols[-1])
 chl_pal <- function(x, palette = FALSE, alpha = 1) {
 
   ##pal <- read.table("http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt", header = TRUE, colClasses = "integer", comment.char = "")

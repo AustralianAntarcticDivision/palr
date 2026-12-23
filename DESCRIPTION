@@ -32,4 +32,5 @@ License: GPL-3
 URL: https://australianantarcticdivision.github.io/palr/, https://github.com/AustralianAntarcticDivision/palr
 BugReports: https://github.com/AustralianAntarcticDivision/palr/issues
 Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1

@@ -4,7 +4,7 @@
 #' can be controlled with `n` and the mapping  with the optional
 #' `breaks`. If `breaks` is included as well as `n`, `n` is ignored.
 #'
-#' The function `image_pal()` only returns hex character string colours. The function
+#' The function `image_pal()` returns hex character string colours (see below for `native`). The function
 #' `image_raster()` will map a raster of numeric values to an RGB 3-layer (channel) raster brick, and
 #' `image_stars()` similarly for a 3-dimensional stars object.
 #'

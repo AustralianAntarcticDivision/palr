@@ -4,27 +4,40 @@
 \name{oisst}
 \alias{oisst}
 \alias{chl}
-\title{Sea surface temperature (SST) and ocean color chlorophyll-a (CHLA).}
+\title{Example sea surface temperature and chlorophyll-a data}
 \description{
-SST example raster data set, at 0.25 degree resolution for global coverage
-in "longitude180/latitude".
+Two small matrices of real data, \code{oisst} is sea surface temperature (SST) and
+\code{chl} is chlorophyll-a.
 }
 \details{
-Small sample of 'VIIRS' daily chlorophyll-a 2026-06-15 from near Tasmania. 
+\code{oisst} is daily OISST in degrees Celsius for 2016-06-11, at 0.25 degree resolution. The
+region is south-east Australia and New Zealand, and the ocean south of them, longitude 140 to 180
+and latitude -65 to -30.
+It is oriented for \code{\link[graphics:image]{graphics::image()}}, rows are longitude (west to east) and columns are
+latitude (south to north).
 
-Created using script in data-raw/ using `raadtools` package.
+\code{chl} is daily 'VIIRS' chlorophyll-a in mg/m^3 for 2026-06-15, from near Tasmania. The region is
+longitude 140 to 160 and latitude -43 to -40. It is oriented for
+\code{\link[graphics:rasterImage]{graphics::rasterImage()}}, rows are latitude (north to south) and columns are longitude (west to
+east). Missing values are \code{NaN}.
+
+Created using scripts in data-raw/ using the \code{raadtools} package.
 }
 \examples{
 dim(oisst)
-class(oisst)
-image(oisst, useRaster = TRUE)
+sst <- sst_pal(palette = TRUE)
+image(seq(140, 180, length.out = nrow(oisst) + 1), seq(-65, -30, length.out = ncol(oisst) + 1),
+      oisst, col = sst$cols, zlim = range(sst$breaks), useRaster = TRUE,
+      xlab = "", ylab = "")
+
+dim(chl)
 pal <- chl_pal(palette = TRUE)
 image(t(chl[nrow(chl):1, ]), col = pal$cols[-1], breaks = pal$breaks)
 }
 \references{
-Reynolds, et al.(2007) Daily High-resolution Blended Analyses. Available from
+Reynolds, et al. (2007) Daily High-resolution Blended Analyses. Available from
 'NOAA' search for 'OISST'.
 
-Climatology is based on 1971-2000 OI.v2 SST, Satellite data: Navy  NOAA19
-METOP AVHRR, Ice data: #' NCEP ice Source: NOAA/National Climatic Data Center.
+Climatology is based on 1971-2000 OI.v2 SST, Satellite data: Navy NOAA19
+METOP AVHRR, Ice data: NCEP ice. Source: NOAA/National Climatic Data Center.
 }

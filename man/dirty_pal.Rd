@@ -21,9 +21,14 @@ From AAD underway facility (DiRT).
 }
 \details{
 The palette functions operate in 3 modes:
-1) n colours - Pal(6) - returns 6 colours from the palette
-2) data      - Pal(c(-4000, -2000, 100)) - return colours for 3 elevations
-3) palette   - Pal(palette = TRUE) - return the full palette and breaks
+\itemize{
+\item n colours, \code{dirty_pal(6)} returns 6 colours from the palette
+\item data, \code{dirty_pal(c(-4000, -2000, 100))} returns colours for 3 elevations
+\item palette, \code{dirty_pal(palette = TRUE)} returns the full palette and breaks
+}
+
+A single number is always 'n colours', so to get the colour of one data value use
+the palette and breaks. With no arguments a function to generate n colours is returned.
 
 The palette spans -8000 to 1000 metres, values outside that range clamp to
 the end colours.

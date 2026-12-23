@@ -1,4 +1,4 @@
-#' Stretch numeric values to [0, 1]
+#' Stretch numeric values to the range 0 to 1
 #'
 #' A family of contrast-stretch functions that rescale numeric vectors,
 #' matrices, or arrays to the unit interval. These are the data-normalization
@@ -28,7 +28,7 @@
 #' in mosaics, no flicker in animations). When 'lim' is set the quantile
 #' arguments are ignored.
 #'
-#' Values that stretch outside [0, 1] are clamped. Non-finite input values
+#' Values that stretch outside 0 to 1 are clamped. Non-finite input values
 #' (NA, NaN) are returned as NA; constant input maps to 0.5.
 #'
 #' For multi-band data (e.g. RGB), apply per-band for maximum per-channel
@@ -46,7 +46,7 @@
 #' @param n number of bins for histogram equalisation (default 256)
 #'
 #' @return numeric vector, matrix, or array matching the input, with values in
-#'  [0, 1] (NA where input was not finite)
+#'  the range 0 to 1 (NA where input was not finite)
 #' @references  worked examples here \href{https://mdsumner.github.io/gdal-r-python/sentinel2_stretch.html}{sentinel2_stretch}
 #' @importFrom stats quantile
 #' @name stretch_linear

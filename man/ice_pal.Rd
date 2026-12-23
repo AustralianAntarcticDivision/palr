@@ -18,7 +18,7 @@ icePal(x, palette = FALSE, alpha = 1, ...)
 
 \item{...}{currently ignored}
 
-\item{amsre}{use old AMSRE colours (`FALSE` by default)}
+\item{amsre}{use old AMSRE colours (\code{FALSE} by default)}
 }
 \value{
 colours, palette, or function, see Details
@@ -28,9 +28,17 @@ Colours for sea ice.
 }
 \details{
 The palette functions operate in 3 modes:
-1) n colours - Pal(6) - returns 6 colours from the palette
-2) data      - Pal(c(10, 50, 100)) - return colours for 3 ice concentrations
-3) palette   - Pal(palette = TRUE) - return the full palette and breaks
+\itemize{
+\item n colours, \code{ice_pal(6)} returns 6 colours from the palette
+\item data, \code{ice_pal(c(10, 50, 100))} returns colours for 3 ice concentrations
+\item palette, \code{ice_pal(palette = TRUE)} returns the full palette and breaks
+}
+
+A single number is always 'n colours', so to get the colour of one data value use
+the palette and breaks. With no arguments a function to generate n colours is returned.
+
+Data are sea ice concentration in percent, from 0 to 100, values outside that range
+get the end colours.
 }
 \examples{
 \donttest{
@@ -39,13 +47,12 @@ nsidcfile <- system.file("extdata", "nt_20140320_f17_v01_s.bin",
     package = "palr", mustWork = TRUE)
 r <- raster::raster(nsidcfile) 
 icp <- ice_pal(palette = TRUE)
-## The AMSR colours
-raster::plot(r, col = icp$col, zlim = range(icp$breaks),
+raster::plot(r, col = icp$cols, zlim = range(icp$breaks),
 main = sprintf("NSIDC ice \%s", format(raster::getZ(r))))
 }
 }
 }
 \references{
-amsre colours derived from 'http://www.iup.uni-bremen.de/seaice/amsr/'.,
- nsidc colours extracted in data-raw/.
+AMSRE colours derived from 'http://www.iup.uni-bremen.de/seaice/amsr/',
+NSIDC colours (the default) extracted from the NSIDC GeoTIFF colour table in data-raw/.
 }
