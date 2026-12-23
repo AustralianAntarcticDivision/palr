@@ -46,7 +46,7 @@ image_pal <- function(x, col, ..., breaks = NULL, n = NULL, zlim = NULL) {
   }
  if (!is.null(breaks)) {
     col <- colorRampPalette(col)(length(breaks) - 1)
-    outcols <- col[cut(x, breaks)]
+    outcols <- col[cut(x, breaks, include.lowest = TRUE, labels = FALSE)]
   } else {
     if (is.null(zlim)) zlim <- range(x, na.rm = TRUE)
     if (!(diff(zlim) > 0)) zlim <- zlim + c(-0.5, 0.5)  ## constant data
