@@ -30,3 +30,5 @@ Other contributors:
 
 - R Core Team and contributors worldwide (source code of image.default)
   \[contributor\]
+
+- Mark Colley \[contributor\]
