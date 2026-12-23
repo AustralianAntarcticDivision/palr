@@ -21,10 +21,14 @@ export(stretch_histeq)
 export(stretch_linear)
 export(stretch_log)
 export(stretch_sqrt)
-importFrom(grDevices,col2rgb)
-importFrom(grDevices,colorRampPalette)
-importFrom(grDevices,hcl.colors)
-importFrom(grDevices,rgb)
-importFrom(stats,approx)
-importFrom(stats,quantile)
+importFrom(grDevices,
+  col2rgb,
+  colorRampPalette,
+  hcl.colors,
+  rgb
+)
+importFrom(stats,
+  approx,
+  quantile
+)
 importFrom(utils,head)

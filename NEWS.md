@@ -1,3 +1,8 @@
+# palr dev
+
+* `image_pal()` now includes the lowest value in breaks, matching
+    graphics::image() (#14, thanks @M-Colley). 
+
 # palr 0.5.0
 
 * Fixed a long-standing bug in `sst_pal()`, `chl_pal()`, `ice_pal()`, and

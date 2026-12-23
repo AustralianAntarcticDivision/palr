@@ -30,6 +30,7 @@ Other contributors:
   \item Abigael Proctor (Named the package) [contributor]
   \item Tomas Remenyi (Provided colours for element_pal) [contributor]
   \item R Core Team and contributors worldwide (source code of image.default) [contributor]
+  \item Mark Colley [contributor]
 }
 
 }
