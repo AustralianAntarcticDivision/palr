@@ -1,4 +1,4 @@
-# Colour to hex conversion.
+# Colour to hex conversion
 
 Create colours from colour names in one easy step.
 
@@ -16,7 +16,7 @@ col2hex(x, alpha = 1)
 
 - alpha:
 
-  optional transparency value in \[0,1\], can be per colour in `x`
+  optional transparency value from 0 to 1, can be per colour in `x`
 
 ## Value
 

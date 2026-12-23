@@ -28,10 +28,10 @@ character string of hex colours
 ## Details
 
 Default palette 'pal' is the 'viridis' colours of
-\[grDevices::hcl.colors()\], and may be literal colour values or a
-function.
+[`grDevices::hcl.colors()`](https://rdrr.io/r/grDevices/palettes.html),
+and may be literal colour values or a function.
 
-\[data_pal()\] is an alias of \[d_pal()\].
+`data_pal()` is an alias of `d_pal()`.
 
 ## Examples
 

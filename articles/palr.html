@@ -75,21 +75,24 @@ to real data values.</p>
 <p>There are three main ways of working with palr palette functions.</p>
 <ul>
 <li>
-<code>pal(n)</code> return n colours from the palette</li>
+<code>pal(n)</code> returns n colours from the palette</li>
 <li>
-<code>pal(data)</code> return the right colour for values in
+<code>pal(data)</code> returns the right colour for values in
 <code>data</code>
 </li>
 <li>
-<code>pal(palette = TRUE)</code> return the entire palette, with
+<code>pal(palette = TRUE)</code> returns the entire palette, with
 colours <code>cols</code> and intervals <code>breaks</code>
 </li>
 </ul>
+<p>These are <code><a href="../reference/sst_pal.html">sst_pal()</a></code>, <code><a href="../reference/chl_pal.html">chl_pal()</a></code>,
+<code><a href="../reference/ice_pal.html">ice_pal()</a></code>, <code><a href="../reference/bathy_deep_pal.html">bathy_deep_pal()</a></code>, and
+<code><a href="../reference/dirty_pal.html">dirty_pal()</a></code>.</p>
 <div class="section level3">
 <h3 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h3>
 <p>Here we show examples of the use of palr functions.</p>
-<p>The <code>oisst</code> data set is a subset the NOAA 1/4° daily
+<p>The <code>oisst</code> data set is a subset of the NOAA 1/4° daily
 Optimum Interpolation Sea Surface Temperature (Reynolds, 2007) obtained
 from the National Oceanic and Atmospheric Administration (NOAA).</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
@@ -97,14 +100,14 @@ from the National Oceanic and Atmospheric Administration (NOAA).</p>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">oisst</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a></span><span class="op">(</span><span class="va">oisst</span><span class="op">)</span></span></code></pre></div>
 <p><img src="palr_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="700"></p>
-<p>The default plot colours uses a setting provided by the base package,
-but we have SST data in degrees Celsius so we can use the
-<code>sst_pal</code> function to give specific colours for particular
-temperatures. The full range of the temperatures is shown on the plot
-legend, even though our data only has values in the range NA, NA.</p>
+<p>The default plot uses colours provided by the base package, but we
+have SST data in degrees Celsius so we can use the <code>sst_pal</code>
+function to give specific colours for particular temperatures. The
+colours are matched to the full range of the palette, even though our
+data only has values in the range NA, NA.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sstcols</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sst_pal.html">sst_pal</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a></span><span class="op">(</span><span class="va">oisst</span>, col <span class="op">=</span> <span class="va">sstcols</span><span class="op">$</span><span class="va">col</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">sstcols</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a></span><span class="op">(</span><span class="va">oisst</span>, col <span class="op">=</span> <span class="va">sstcols</span><span class="op">$</span><span class="va">cols</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">sstcols</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="palr_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="700"></p>
 <p>Because we have the palette colours and data in an absolute palette
 we can also plot other data correctly to scale.</p>
@@ -117,9 +120,8 @@ particular colour scheme into data. This is a bit like the colourvalues
 package function <code>colour_values()</code>, which takes raw values
 and maps them to a colour scale but is modelled on the
 <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image()</a></code> function. The image function takes a set of colours
-and a set of
-<code>breaks to define the colour scale, and</code>image_pal()` mirrors
-its defaults.</p>
+and a set of <code>breaks</code> to define the colour scale, and
+<code><a href="../reference/image_pal.html">image_pal()</a></code> mirrors its defaults.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">col</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/image_pal.html">image_pal</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4</span>, <span class="fl">8</span>, <span class="fl">9</span>, <span class="fl">10</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"black"</span>, <span class="st">"green"</span>, <span class="st">"red"</span>, <span class="st">"blue"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##  [1] "#000000" "#000000" "#000000" "#000000" "#00FF00" "#00FF00" "#00FF00"</span></span>
@@ -128,7 +130,7 @@ its defaults.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, col <span class="op">=</span> <span class="va">col</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span></code></pre></div>
 <p><img src="palr_files/figure-html/image_pal-1.png" class="r-plt" alt="" width="700"></p>
 <p>By using breaks we are able to control the actual scale of the colour
-mapping, we can provide different data values but still get the same
+mapping, so we can provide different data values but still get the same
 colour for the same value input (if we set up the scale based on the
 original data we might have the wrong range).</p>
 <p>There’s a simpler interface for using absolute colours than
@@ -144,8 +146,57 @@ ignored if <code>breaks</code> is set.</p>
 <p><img src="palr_files/figure-html/image-2.png" class="r-plt" alt="" width="700"></p>
 <p>There are analogous worker functions <code><a href="../reference/image_pal.html">image_raster()</a></code> and
 <code><a href="../reference/image_pal.html">image_stars()</a></code> for packages raster and stars, so we can
-emulate a given plot effect and save it as a data object, this can be
-easily written out to image format such at GeoTIFF or PNG.</p>
+emulate a given plot effect and save it as a data object, and this can
+be easily written out to image formats such as GeoTIFF or PNG. If the
+colours include transparency there will be 4 channels (RGBA) rather than
+3.</p>
+</div>
+<div class="section level3">
+<h3 id="image-matrices">Image matrices<a class="anchor" aria-label="anchor" href="#image-matrices"></a>
+</h3>
+<p>A matrix can be drawn directly with <code><a href="https://rdrr.io/r/graphics/rasterImage.html" class="external-link">rasterImage()</a></code> if we
+convert it to colours. The function <code><a href="../reference/image_hex.html">image_hex()</a></code> returns a
+matrix of colours, and also understands arrays with grey and alpha, RGB,
+or RGBA bands. With <code>native = TRUE</code> <code><a href="../reference/image_pal.html">image_pal()</a></code>
+returns a more compact ‘nativeRaster’.</p>
+<p>Note that <code><a href="https://rdrr.io/r/graphics/rasterImage.html" class="external-link">rasterImage()</a></code> puts the first row of the matrix
+at the top, unlike <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image()</a></code>.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">im</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/image_pal.html">image_pal</a></span><span class="op">(</span><span class="va">volcano</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">64</span><span class="op">)</span>, native <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="cn">NA</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">volcano</span><span class="op">)</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">volcano</span><span class="op">)</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span>, xlab <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/rasterImage.html" class="external-link">rasterImage</a></span><span class="op">(</span><span class="va">im</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">volcano</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">volcano</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="palr_files/figure-html/native-1.png" class="r-plt" alt="" width="700"></p>
+</div>
+<div class="section level3">
+<h3 id="stretching">Stretching<a class="anchor" aria-label="anchor" href="#stretching"></a>
+</h3>
+<p>Some data have a few extreme values, that leave most of the colours
+unused. The functions <code><a href="../reference/stretch_linear.html">stretch_linear()</a></code>,
+<code><a href="../reference/stretch_linear.html">stretch_log()</a></code>, <code><a href="../reference/stretch_linear.html">stretch_sqrt()</a></code>, and
+<code><a href="../reference/stretch_linear.html">stretch_histeq()</a></code> rescale values to between 0 and 1 before
+mapping to colour.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span><span class="op">^</span><span class="fl">3</span></span>
+<span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col <span class="op">=</span> <span class="fu"><a href="../reference/d_pal.html">d_pal</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">19</span>, log <span class="op">=</span> <span class="st">"y"</span>, main <span class="op">=</span> <span class="st">"no stretch"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col <span class="op">=</span> <span class="fu"><a href="../reference/d_pal.html">d_pal</a></span><span class="op">(</span><span class="fu"><a href="../reference/stretch_linear.html">stretch_histeq</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">19</span>, log <span class="op">=</span> <span class="st">"y"</span>, main <span class="op">=</span> <span class="st">"stretch_histeq()"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="palr_files/figure-html/stretch-1.png" class="r-plt" alt="" width="700"></p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="meshes">Meshes<a class="anchor" aria-label="anchor" href="#meshes"></a>
+</h3>
+<p>The function <code><a href="../reference/mesh_pal.html">mesh_pal()</a></code> returns colours for the
+vertices, faces, or edges of a mesh3d object as used by the rgl package,
+by the z coordinate unless specified otherwise.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mesh</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>vb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>             it <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             ib <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/mesh_pal.html">mesh_pal</a></span><span class="op">(</span><span class="va">mesh</span>, meshColor <span class="op">=</span> <span class="st">"faces"</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] "#7D0025" "#FFFFC8"</span></span></code></pre>
 </div>
 <div class="section level3">
 <h3 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

@@ -69,10 +69,11 @@
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The palette functions operate in 3 modes:
-1) n colours - Pal(6) - returns 6 colours from the palette
-2) data      - Pal(c(-4000, -2000, 100)) - return colours for 3 elevations
-3) palette   - Pal(palette = TRUE) - return the full palette and breaks</p>
+    <p>The palette functions operate in 3 modes:</p><ul><li><p>n colours, <code>dirty_pal(6)</code> returns 6 colours from the palette</p></li>
+<li><p>data, <code>dirty_pal(c(-4000, -2000, 100))</code> returns colours for 3 elevations</p></li>
+<li><p>palette, <code>dirty_pal(palette = TRUE)</code> returns the full palette and breaks</p></li>
+</ul><p>A single number is always 'n colours', so to get the colour of one data value use
+the palette and breaks. With no arguments a function to generate n colours is returned.</p>
 <p>The palette spans -8000 to 1000 metres, values outside that range clamp to
 the end colours.</p>
     </div>

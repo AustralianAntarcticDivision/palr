@@ -13,7 +13,7 @@ TRUE).
   : SST colours
 - [`chl_pal()`](https://australianantarcticdivision.github.io/palr/reference/chl_pal.md)
   [`chlPal()`](https://australianantarcticdivision.github.io/palr/reference/chl_pal.md)
-  : Ocean colour colours for chlorophyll-a.
+  : Ocean colour palette for chlorophyll-a
 - [`ice_pal()`](https://australianantarcticdivision.github.io/palr/reference/ice_pal.md)
   [`icePal()`](https://australianantarcticdivision.github.io/palr/reference/ice_pal.md)
   : Sea ice colours
@@ -32,7 +32,7 @@ date-time.
   [`data_pal()`](https://australianantarcticdivision.github.io/palr/reference/d_pal.md)
   : Colours for data values
 - [`mk_timePal()`](https://australianantarcticdivision.github.io/palr/reference/mk_timePal.md)
-  : Time-indexed colour.
+  : Time-indexed colour
 
 ## Image colour mapping
 
@@ -58,18 +58,18 @@ quantile clip, log, square root, and histogram equalisation.
   [`stretch_log()`](https://australianantarcticdivision.github.io/palr/reference/stretch_linear.md)
   [`stretch_sqrt()`](https://australianantarcticdivision.github.io/palr/reference/stretch_linear.md)
   [`stretch_histeq()`](https://australianantarcticdivision.github.io/palr/reference/stretch_linear.md)
-  : Stretch numeric values to \[0, 1\]
+  : Stretch numeric values to the range 0 to 1
 
 ## Helpers
 
 - [`col2hex()`](https://australianantarcticdivision.github.io/palr/reference/col2hex.md)
-  : Colour to hex conversion.
+  : Colour to hex conversion
 
 ## Data
 
 - [`oisst`](https://australianantarcticdivision.github.io/palr/reference/oisst.md)
   [`chl`](https://australianantarcticdivision.github.io/palr/reference/oisst.md)
-  : Sea surface temperature (SST) and ocean color chlorophyll-a (CHLA).
+  : Example sea surface temperature and chlorophyll-a data
 
 ## Package
 

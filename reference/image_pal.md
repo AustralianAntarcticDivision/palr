@@ -1,9 +1,8 @@
 # Map data values to colours
 
-If no \`col\` is provided, the default image palette is used. The
-density can be controlled with \`n\` and the mapping with the optional
-\`breaks\`. If \`breaks\` is included as well as \`n\`, \`n\` is
-ignored.
+If no `col` is provided, the default image palette is used. The density
+can be controlled with `n` and the mapping with the optional `breaks`.
+If `breaks` is included as well as `n`, `n` is ignored.
 
 ## Usage
 
@@ -36,32 +35,32 @@ image_stars(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 
 - n:
 
-  optionally used to specify density of colours from \`col\` (ignored if
-  \`breaks\` is set)
+  optionally used to specify density of colours from `col` (ignored if
+  `breaks` is set)
 
 - zlim:
 
   numeric range to clamp values to an absolute scale (ignored if
-  \`breaks\` is set)
+  `breaks` is set)
 
 - native:
 
-  if \`TRUE\` return a 'nativeRaster' (\`x\` must be a matrix), default
-  is \`FALSE\`
+  if `TRUE` return a 'nativeRaster' (`x` must be a matrix), default is
+  `FALSE`
 
 ## Value
 
-for \`image_pal()\` a vector of hex colours (or a 'nativeRaster' if
-\`native = TRUE\`), for \`image_raster\` and \`image_stars\` a raster or
-stars object with 3 channel RGB, or 4 channel RGBA if the colours
-include transparency (range 0,255)
+for `image_pal()` a vector of hex colours (or a 'nativeRaster' if
+`native = TRUE`), for `image_raster` and `image_stars` a raster or stars
+object with 3 channel RGB, or 4 channel RGBA if the colours include
+transparency (range 0,255)
 
 ## Details
 
-The function \`image_pal()\` only returns hex character string colours.
-The function \`image_raster()\` will map a raster of numeric values to
-an RGB 3-layer (channel) raster brick, and \`image_stars()\` similarly
-for a 3-dimensional stars object.
+The function `image_pal()` returns hex character string colours (see
+below for `native`). The function `image_raster()` will map a raster of
+numeric values to an RGB 3-layer (channel) raster brick, and
+`image_stars()` similarly for a 3-dimensional stars object.
 
 Please note that the expansion to 3-channels is a fairly wasteful thing
 to do, the overall data is expanded from a single layer to three but
@@ -71,16 +70,20 @@ situations, for controlling exactly the kind of plots we can achieve and
 for exporting to image formats such as 'GeoTIFF' or 'PNG'.
 
 If any of the colours in the palette are not fully opaque then
-\`image_raster()\` and \`image_stars()\` return 4 channels (RGBA) rather
-than 3, and missing values (or those outside \`breaks\` or \`zlim\`) are
+`image_raster()` and `image_stars()` return 4 channels (RGBA) rather
+than 3, and missing values (or those outside `breaks` or `zlim`) are
 fully transparent.
 
-With \`native = TRUE\` \`image_pal()\` returns a 'nativeRaster', a
-compact form that is fast to plot with \[graphics::rasterImage()\] or
-\[grid::grid.raster()\] and can be written by 'png'. In this case \`x\`
-must be a matrix, and is oriented in the way that \`rasterImage()\` does
-it, the first row of the matrix is the top row of the image (not the
-orientation used by \`image()\`). Missing values are transparent.
+With `native = TRUE` `image_pal()` returns a 'nativeRaster', a compact
+form that is fast to plot with
+[`graphics::rasterImage()`](https://rdrr.io/r/graphics/rasterImage.html)
+or [`grid::grid.raster()`](https://rdrr.io/r/grid/grid.raster.html) and
+can be written by 'png'. In this case `x` must be a matrix, and is
+oriented in the way that
+[`rasterImage()`](https://rdrr.io/r/graphics/rasterImage.html) does it,
+the first row of the matrix is the top row of the image (not the
+orientation used by [`image()`](https://rdrr.io/r/graphics/image.html)).
+Missing values are transparent.
 
 ## Examples
 

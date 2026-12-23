@@ -1,4 +1,4 @@
-# Ocean colour colours for chlorophyll-a.
+# Ocean colour palette for chlorophyll-a
 
 Ocean colour palette for chlorophyll-a.
 
@@ -42,6 +42,9 @@ missing and `palette` is `FALSE` then a function is returned that will
 generate n evenly spaced colours from the palette, as per
 [`colorRampPalette`](https://rdrr.io/r/grDevices/colorRamp.html).
 
+Data are chlorophyll-a concentration in mg/m^3, and the breaks are not
+evenly spaced (they are close to logarithmic).
+
 ## References
 
 Derived from a file once found at
@@ -50,11 +53,11 @@ Derived from a file once found at
 ## Examples
 
 ``` r
-## just get a small number of evenly space colours
+## just get a small number of evenly spaced colours
 plot(1:10, col = chl_pal(10))
 
 ## store the full palette and work with values and colours
 pal <- chl_pal(palette = TRUE)
 ## the standard full palette
-image(chl, breaks = pal$breaks, col = pal$cols[-1])
+image(t(chl[nrow(chl):1, ]), breaks = pal$breaks, col = pal$cols[-1])
 ```

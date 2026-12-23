@@ -56,37 +56,53 @@
 <div class="section level1">
 <div class="page-header"><h1 id="palr">palr<a class="anchor" aria-label="anchor" href="#palr"></a>
 </h1></div>
-<p><code>palr</code> provides colour palettes for data, based on some well known remotely sensed data sets for sea ice concentration, sea surface temperature and chlorophyll-a. It includes function <code><a href="reference/image_pal.html">image_pal()</a></code> to create the data used by the <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image()</a></code> function <em>as colours</em>.</p>
-<p>There are five main ways of working with palr palette functions, which have names like <code><a href="reference/ice_pal.html">ice_pal()</a></code>, <code><a href="reference/chl_pal.html">chl_pal()</a></code> and <code><a href="reference/sst_pal.html">sst_pal()</a></code> for ice, chlorophyll-a and sst respectively and <code>mk_timePal</code> for creating a time-mapped palette function.</p>
+<p><code>palr</code> provides colour palettes for data, based on some well known remotely sensed data sets for sea ice concentration, sea surface temperature, chlorophyll-a, and bathymetry. It also includes functions to convert data to colours, in the way that <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image()</a></code> does it but returning the colours <em>as data</em>.</p>
+<p>The absolute palettes <code><a href="reference/sst_pal.html">sst_pal()</a></code>, <code><a href="reference/chl_pal.html">chl_pal()</a></code>, <code><a href="reference/ice_pal.html">ice_pal()</a></code>, <code><a href="reference/bathy_deep_pal.html">bathy_deep_pal()</a></code>, and <code><a href="reference/dirty_pal.html">dirty_pal()</a></code> are matched to real data values, and each works in three ways:</p>
 <ul>
 <li>
-<code>ice_pal(n)</code> return n colours from the palette</li>
+<code>ice_pal(n)</code> returns n colours from the palette</li>
 <li>
-<code>ice_pal(data)</code> return the right colour for values in <code>data</code>
+<code>ice_pal(data)</code> returns the right colour for values in <code>data</code>
 </li>
 <li>
 <code>ice_pal(palette = TRUE)</code> returns the entire palette, with colours <code>cols</code> and intervals <code>breaks</code>
 </li>
-<li>
-<code>tfun &lt;- mk_timePal(datetimes, pal); plot(x, tfun(dt))</code> match date-times to a palette, or palette function.</li>
-<li>
-<code>image_pal(data, col = colors, breaks = breaks)</code> emulates the behaviour of <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image()</a></code> but return colours as data rather than draw a plot</li>
-<li>
-<code>d_pal(data)</code> returns a colour for a set of values</li>
 </ul>
+<p>Other functions map any data to colours:</p>
+<ul>
+<li>
+<code>d_pal(data)</code> returns a colour for each value, by the range of the data</li>
+<li>
+<code>mk_timePal(datetimes, col)</code> returns a function to match date-times to colours</li>
+<li>
+<code>image_pal(data, col = colors, breaks = breaks)</code> emulates the behaviour of <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image()</a></code> but returns colours rather than drawing a plot (or a ‘nativeRaster’ with <code>native = TRUE</code>), see also <code><a href="reference/image_pal.html">image_raster()</a></code> and <code><a href="reference/image_pal.html">image_stars()</a></code>
+</li>
+<li>
+<code>image_hex(data)</code> converts a matrix or multi-band array to a matrix of colours</li>
+<li>
+<code>mesh_pal(mesh)</code> returns colours for the vertices, faces, or edges of a mesh3d object</li>
+<li>
+<code><a href="reference/stretch_linear.html">stretch_linear()</a></code>, <code><a href="reference/stretch_linear.html">stretch_log()</a></code>, <code><a href="reference/stretch_linear.html">stretch_sqrt()</a></code>, and <code><a href="reference/stretch_linear.html">stretch_histeq()</a></code> rescale data before mapping to colours</li>
+</ul>
+<p>For example, real temperatures with the right colours:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://australianantarcticdivision.github.io/palr/">palr</a></span><span class="op">)</span></span>
+<span><span class="va">sst</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sst_pal.html">sst_pal</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a></span><span class="op">(</span><span class="va">oisst</span>, col <span class="op">=</span> <span class="va">sst</span><span class="op">$</span><span class="va">cols</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">sst</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span>, axes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-sst-1.png" alt="Sea surface temperature around south-east Australia and New Zealand"></p>
 <p>See the website for documentation: <a href="https://australianantarcticdivision.github.io/palr/" class="uri">https://australianantarcticdivision.github.io/palr/</a></p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <p>Install the current release from CRAN using</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"palr"</span><span class="op">)</span></span></code></pre></div>
 <p>To install the development version:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://devtools.r-lib.org/" class="external-link">devtools</a></span><span class="op">)</span></span>
-<span><span class="fu">install_github</span><span class="op">(</span><span class="st">"AustralianAntarcticDivision/palr"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"AustralianAntarcticDivision/palr"</span><span class="op">)</span></span></code></pre></div>
 <hr>
-<p>Please note that the palr project is released with a <a href="https://github.com/AustralianAntarcticDivision/palr/blob/master/CODE_OF_CONDUCT.md" class="external-link">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
+<p>Please note that the palr project is released with a <a href="https://github.com/AustralianAntarcticDivision/palr/blob/main/CODE_OF_CONDUCT.md" class="external-link">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
 </div>
 </div>
 

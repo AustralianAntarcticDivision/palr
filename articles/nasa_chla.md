@@ -27,7 +27,7 @@ abline(h = c(0.01, 0.03, 0.1, 0.3, 1, 3, 10))
 
 ``` r
 
-op <- par(fig = c(0.3, 0.7, 0, 1)); 
+op <- par(fig = c(0.3, 0.7, 0, 1))
 plot(NA_real_, xlim = c(0, 1), ylim = maxrange, xlab = "", ylab = "", log = "y")
 rasterImage(matrix(rev(pal$cols[sb])), 0, 0.01, 1, 10)
 abline(h = c(0.01, 0.03, 0.1, 0.3, 1, 3, 10))

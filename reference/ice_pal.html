@@ -70,7 +70,7 @@
 
 
 <dt id="arg-amsre">amsre<a class="anchor" aria-label="anchor" href="#arg-amsre"></a></dt>
-<dd><p>use old AMSRE colours (`FALSE` by default)</p></dd>
+<dd><p>use old AMSRE colours (<code>FALSE</code> by default)</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -79,15 +79,18 @@
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The palette functions operate in 3 modes:
-1) n colours - Pal(6) - returns 6 colours from the palette
-2) data      - Pal(c(10, 50, 100)) - return colours for 3 ice concentrations
-3) palette   - Pal(palette = TRUE) - return the full palette and breaks</p>
+    <p>The palette functions operate in 3 modes:</p><ul><li><p>n colours, <code>ice_pal(6)</code> returns 6 colours from the palette</p></li>
+<li><p>data, <code>ice_pal(c(10, 50, 100))</code> returns colours for 3 ice concentrations</p></li>
+<li><p>palette, <code>ice_pal(palette = TRUE)</code> returns the full palette and breaks</p></li>
+</ul><p>A single number is always 'n colours', so to get the colour of one data value use
+the palette and breaks. With no arguments a function to generate n colours is returned.</p>
+<p>Data are sea ice concentration in percent, from 0 to 100, values outside that range
+get the end colours.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>amsre colours derived from 'http://www.iup.uni-bremen.de/seaice/amsr/'.,
- nsidc colours extracted in data-raw/.</p>
+    <p>AMSRE colours derived from 'http://www.iup.uni-bremen.de/seaice/amsr/',
+NSIDC colours (the default) extracted from the NSIDC GeoTIFF colour table in data-raw/.</p>
     </div>
 
     <div class="section level2">
@@ -98,8 +101,7 @@
 <span class="r-in"><span>    package <span class="op">=</span> <span class="st">"palr"</span>, mustWork <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">raster</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/raster/man/raster.html" class="external-link">raster</a></span><span class="op">(</span><span class="va">nsidcfile</span><span class="op">)</span> </span></span>
 <span class="r-in"><span><span class="va">icp</span> <span class="op">&lt;-</span> <span class="fu">ice_pal</span><span class="op">(</span>palette <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co">## The AMSR colours</span></span></span>
-<span class="r-in"><span><span class="fu">raster</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/base/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">r</span>, col <span class="op">=</span> <span class="va">icp</span><span class="op">$</span><span class="va">col</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">icp</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="fu">raster</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/base/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">r</span>, col <span class="op">=</span> <span class="va">icp</span><span class="op">$</span><span class="va">cols</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">icp</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"NSIDC ice %s"</span>, <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu">raster</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/raster/man/zvalues.html" class="external-link">getZ</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Loading required namespace: raster</span>

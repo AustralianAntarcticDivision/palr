@@ -1,9 +1,10 @@
 # Convert image data to a matrix of hex colours
 
-\`image_hex()\` turns numeric, integer, raw, logical, or character image
+`image_hex()` turns numeric, integer, raw, logical, or character image
 data into a character matrix of hex colours, ready for
-\[graphics::rasterImage()\], writing to PNG/GeoTIFF, or use as a
-texture. This is the colour engine shared with the 'ximage' package.
+[`graphics::rasterImage()`](https://rdrr.io/r/graphics/rasterImage.html),
+writing to PNG/GeoTIFF, or use as a texture. This is the colour engine
+shared with the 'ximage' package.
 
 ## Usage
 
@@ -38,7 +39,7 @@ image_hex(
 
 - alpha:
 
-  opacity multiplier in \[0, 1\]
+  opacity multiplier from 0 to 1
 
 - na.col:
 
@@ -59,18 +60,19 @@ through, with NA replaced by 'na.col').
 Behaviour guarantees:
 
 Non-finite values (NA, NaN, Inf) always map to 'na.col'. Colour scaling
-for multi-band data is autodetected per image: data within \[0, 1\] is
-used as-is, within \[0, 255\] is divided by 255, anything else is
-rescaled by the finite range of the colour bands jointly (so hue
-relationships are preserved); an alpha band is scaled independently.
-Constant (zero-range) data maps to the middle of the palette. 'zlim'
-anchors the palette to an absolute range and values outside it map to
-'na.col'; 'zlim' is ignored with a warning for multi-band input. 'alpha'
-is a constant (or recycled) opacity multiplier in \[0, 1\] applied on
-top of any existing alpha.
+for multi-band data is autodetected per image: data within 0 to 1 is
+used as-is, within 0 to 255 is divided by 255, anything else is rescaled
+by the finite range of the colour bands jointly (so hue relationships
+are preserved); an alpha band is scaled independently. Constant
+(zero-range) data maps to the middle of the palette. 'zlim' anchors the
+palette to an absolute range and values outside it map to 'na.col';
+'zlim' is ignored with a warning for multi-band input. 'alpha' is a
+constant (or recycled) opacity multiplier from 0 to 1 applied on top of
+any existing alpha.
 
-Use the stretch functions (\[stretch_linear()\] and friends) to
-normalize high dynamic range data before colour mapping.
+Use the stretch functions
+([`stretch_linear()`](https://australianantarcticdivision.github.io/palr/reference/stretch_linear.md)
+and friends) to normalize high dynamic range data before colour mapping.
 
 ## Examples
 

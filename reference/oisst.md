@@ -1,22 +1,33 @@
-# Sea surface temperature (SST) and ocean color chlorophyll-a (CHLA).
+# Example sea surface temperature and chlorophyll-a data
 
-SST example raster data set, at 0.25 degree resolution for global
-coverage in "longitude180/latitude".
+Two small matrices of real data, `oisst` is sea surface temperature
+(SST) and `chl` is chlorophyll-a.
 
 ## Details
 
-Small sample of 'VIIRS' daily chlorophyll-a 2026-06-15 from near
-Tasmania.
+`oisst` is daily OISST in degrees Celsius for 2016-06-11, at 0.25 degree
+resolution. The region is south-east Australia and New Zealand, and the
+ocean south of them, longitude 140 to 180 and latitude -65 to -30. It is
+oriented for
+[`graphics::image()`](https://rdrr.io/r/graphics/image.html), rows are
+longitude (west to east) and columns are latitude (south to north).
 
-Created using script in data-raw/ using \`raadtools\` package.
+`chl` is daily 'VIIRS' chlorophyll-a in mg/m^3 for 2026-06-15, from near
+Tasmania. The region is longitude 140 to 160 and latitude -43 to -40. It
+is oriented for
+[`graphics::rasterImage()`](https://rdrr.io/r/graphics/rasterImage.html),
+rows are latitude (north to south) and columns are longitude (west to
+east). Missing values are `NaN`.
+
+Created using scripts in data-raw/ using the `raadtools` package.
 
 ## References
 
-Reynolds, et al.(2007) Daily High-resolution Blended Analyses. Available
-from 'NOAA' search for 'OISST'.
+Reynolds, et al. (2007) Daily High-resolution Blended Analyses.
+Available from 'NOAA' search for 'OISST'.
 
 Climatology is based on 1971-2000 OI.v2 SST, Satellite data: Navy NOAA19
-METOP AVHRR, Ice data: \#' NCEP ice Source: NOAA/National Climatic Data
+METOP AVHRR, Ice data: NCEP ice. Source: NOAA/National Climatic Data
 Center.
 
 ## Examples
@@ -24,10 +35,14 @@ Center.
 ``` r
 dim(oisst)
 #> [1] 160 140
-class(oisst)
-#> [1] "matrix" "array" 
-image(oisst, useRaster = TRUE)
+sst <- sst_pal(palette = TRUE)
+image(seq(140, 180, length.out = nrow(oisst) + 1), seq(-65, -30, length.out = ncol(oisst) + 1),
+      oisst, col = sst$cols, zlim = range(sst$breaks), useRaster = TRUE,
+      xlab = "", ylab = "")
 
+
+dim(chl)
+#> [1]  72 480
 pal <- chl_pal(palette = TRUE)
 image(t(chl[nrow(chl):1, ]), col = pal$cols[-1], breaks = pal$breaks)
 ```

@@ -1,6 +1,6 @@
 # SST colours
 
-SST colours
+Colours for sea surface temperature.
 
 ## Usage
 
@@ -31,6 +31,23 @@ sstPal(x, palette = FALSE, alpha = 1, ...)
 ## Value
 
 colours, palette, or function, see Details
+
+## Details
+
+The palette functions operate in 3 modes:
+
+- n colours, `sst_pal(6)` returns 6 colours from the palette
+
+- data, `sst_pal(c(0, 10, 20))` returns colours for 3 temperatures
+
+- palette, `sst_pal(palette = TRUE)` returns the full palette and breaks
+
+A single number is always 'n colours', so to get the colour of one data
+value use the palette and breaks. With no arguments a function to
+generate n colours is returned.
+
+Data are temperature in degrees Celsius, the palette is from -2 to 46
+and values outside that range get the end colours.
 
 ## References
 
