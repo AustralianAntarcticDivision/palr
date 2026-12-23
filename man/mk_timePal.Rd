@@ -12,7 +12,8 @@ mk_timePal(x, col)
 \item{col}{colours, can be a function or an actual set of colours}
 }
 \value{
-function of date-time, that returns a colour for each input
+function of date-time, that returns a colour for each input (\code{NA} if
+outside the range of \code{x})
 }
 \description{
 Create a time-indexed colour map, useful for maintaining an absolute scale across time series as a function of date-time.

@@ -5,7 +5,8 @@
 #' @param x date-times
 #' @param col colours, can be a function or an actual set of colours
 #'
-#' @return function of date-time, that returns a colour for each input
+#' @return function of date-time, that returns a colour for each input (`NA` if
+#' outside the range of `x`)
 #' @export
 #' @examples
 #' dts <- seq(as.Date("1749-01-01"), by = "1 month", length.out = length(sunspots))
@@ -31,7 +32,11 @@ mk_timePal <- function(x, col) {
   }
   timemap <- seq(timerange[1], timerange[2], length = length(cols) + 1)
   function(x) {
-    cols[findInterval(.datetimeFrom(x), timemap)]
+    ## the last date-time belongs to the last colour
+    idx <- findInterval(.datetimeFrom(x), timemap, rightmost.closed = TRUE)
+    ## a zero index would be dropped, not NA
+    idx[idx < 1L | idx > length(cols)] <- NA
+    cols[idx]
   }
 }
 

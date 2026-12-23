@@ -75,6 +75,14 @@ test_that("timepal works", {
   expect_type(mk_timePal(Sys.time() + rnorm(100), col = heat.colors), "closure")
 })
 
+test_that("timepal is NA out of range and includes the last date-time", {
+  pal <- mk_timePal(as.Date(c("2020-01-01", "2020-01-10")), col = c("red", "blue"))
+  dts <- as.Date(c("2019-12-01", "2020-01-01", "2020-01-05", "2020-01-10", "2021-01-01", NA))
+  expect_identical(pal(dts), c(NA, "red", "red", "blue", NA, NA))
+  ## a single date-time
+  expect_identical(mk_timePal(as.Date("2020-01-01"), "red")(as.Date("2020-01-01")), "red")
+})
+
 test_that("alpha is applied", {
   expect_true(all(nchar(bathy_deep_pal(1:10, alpha = 0)) == 9))
   expect_true(all(nchar(ice_pal(1:10, alpha = 0)) == 9))
