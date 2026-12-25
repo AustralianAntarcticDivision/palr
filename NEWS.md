@@ -1,5 +1,7 @@
 # palr dev
 
+* `mk_timePal()` no longer fails when `x` contains missing date-times.
+
 * `image_pal()` now includes the lowest value in breaks, matching
     graphics::image() (#14, thanks @M-Colley). 
 

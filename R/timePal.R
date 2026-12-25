@@ -23,7 +23,7 @@
 #' par(op)
 mk_timePal <- function(x, col) {
 
-  timerange <- range(.datetimeFrom(x))
+  timerange <- range(.datetimeFrom(x), na.rm = TRUE)
 
   if (is.function(col)) {
     cols <- col(256)

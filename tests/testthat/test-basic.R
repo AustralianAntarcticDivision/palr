@@ -92,3 +92,9 @@ test_that("alpha is applied", {
   ## fully opaque tail
   expect_true(all(grepl("ff$", sst_pal(c(0, 10, 20), alpha = 1))))
 })
+
+test_that("mk_timePal() ignores missing date-times", {
+  dates <- as.Date(c("2020-01-01", NA, "2020-01-10"))
+  pal <- mk_timePal(dates, col = c("red", "blue"))
+  expect_identical(pal(dates), c("red", NA, "blue"))
+})
