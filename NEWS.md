@@ -1,5 +1,9 @@
 # palr dev
 
+* `d_pal()` no longer gives some values the previous colour because of floating
+ point error. For example, a factor with 24 levels now gets 24 different colours
+ from a palette of 24.
+
 * `image_pal()` now includes the lowest value in breaks, matching
     graphics::image() (#14, thanks @M-Colley). 
 
