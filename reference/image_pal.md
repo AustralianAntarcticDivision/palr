@@ -74,6 +74,16 @@ If any of the colours in the palette are not fully opaque then
 than 3, and missing values (or those outside `breaks` or `zlim`) are
 fully transparent.
 
+A 'SpatRaster' from the 'terra' package works in `image_pal()` and
+`image_raster()`, using the first layer. `image_pal()` returns colours
+in cell order (or a 'nativeRaster' if `native = TRUE`), and
+`image_raster()` returns a 'SpatRaster' with its RGB (or RGBA) layers
+set, so that
+[`terra::plot()`](https://rspatial.github.io/terra/reference/plot.html)
+shows the colours. To write that to a byte GeoTIFF use
+`terra::writeRaster(x, filename, datatype = "INT1U", NAflag = NA)`,
+otherwise 255 is treated as missing.
+
 With `native = TRUE` `image_pal()` returns a 'nativeRaster', a compact
 form that is fast to plot with
 [`graphics::rasterImage()`](https://rdrr.io/r/graphics/rasterImage.html)
@@ -97,4 +107,10 @@ points(vals, pch  = ".") ## zlim excluded some of the range
 im <- image_pal(volcano, native = TRUE)
 plot(NA, xlim = c(0, ncol(volcano)), ylim = c(0, nrow(volcano)), asp = 1)
 rasterImage(im, 0, 0, ncol(volcano), nrow(volcano))
+
+
+if (requireNamespace("terra", quietly = TRUE)) {
+  r <- terra::rast(volcano)
+  terra::plot(image_raster(r, col = hcl.colors(64)))
+}
 ```

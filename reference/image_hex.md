@@ -23,7 +23,7 @@ image_hex(
 
 - x:
 
-  matrix or array of image data (see Details)
+  matrix or array of image data, or a 'SpatRaster' (see Details)
 
 - col:
 
@@ -56,6 +56,9 @@ Supported inputs are a matrix (palette mapping via 'col', 'breaks',
 alpha), 3 bands (RGB), or 4 bands (RGBA), a raw matrix or array
 (converted to integer), and a character matrix of colours (passed
 through, with NA replaced by 'na.col').
+
+A 'SpatRaster' from the 'terra' package is treated as a matrix (1 layer)
+or an array (2 to 4 layers).
 
 Behaviour guarantees:
 

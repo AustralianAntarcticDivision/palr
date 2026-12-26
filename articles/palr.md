@@ -111,10 +111,12 @@ There are analogous worker functions
 [`image_raster()`](https://australianantarcticdivision.github.io/palr/reference/image_pal.md)
 and
 [`image_stars()`](https://australianantarcticdivision.github.io/palr/reference/image_pal.md)
-for packages raster and stars, so we can emulate a given plot effect and
-save it as a data object, and this can be easily written out to image
-formats such as GeoTIFF or PNG. If the colours include transparency
-there will be 4 channels (RGBA) rather than 3.
+for packages raster and stars
+([`image_raster()`](https://australianantarcticdivision.github.io/palr/reference/image_pal.md)
+also works with a ‘SpatRaster’ from terra), so we can emulate a given
+plot effect and save it as a data object, and this can be easily written
+out to image formats such as GeoTIFF or PNG. If the colours include
+transparency there will be 4 channels (RGBA) rather than 3.
 
 ### Image matrices
 

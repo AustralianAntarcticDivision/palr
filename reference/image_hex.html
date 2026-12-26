@@ -68,7 +68,7 @@ This is the colour engine shared with the 'ximage' package.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>matrix or array of image data (see Details)</p></dd>
+<dd><p>matrix or array of image data, or a 'SpatRaster' (see Details)</p></dd>
 
 
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
@@ -102,6 +102,8 @@ a 3D array with 1 band (treated as a matrix), 2 bands (grey + alpha),
 3 bands (RGB), or 4 bands (RGBA), a raw matrix or array (converted to
 integer), and a character matrix of colours (passed through, with NA
 replaced by 'na.col').</p>
+<p>A 'SpatRaster' from the 'terra' package is treated as a matrix (1 layer) or
+an array (2 to 4 layers).</p>
 <p>Behaviour guarantees:</p>
 <p>Non-finite values (NA, NaN, Inf) always map to 'na.col'. Colour scaling for
 multi-band data is autodetected per image: data within 0 to 1 is used

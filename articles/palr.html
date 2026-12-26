@@ -145,11 +145,12 @@ ignored if <code>breaks</code> is set.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">vals</span>, col <span class="op">=</span> <span class="va">cols</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">130</span><span class="op">)</span></span></code></pre></div>
 <p><img src="palr_files/figure-html/image-2.png" class="r-plt" alt="" width="700"></p>
 <p>There are analogous worker functions <code><a href="../reference/image_pal.html">image_raster()</a></code> and
-<code><a href="../reference/image_pal.html">image_stars()</a></code> for packages raster and stars, so we can
-emulate a given plot effect and save it as a data object, and this can
-be easily written out to image formats such as GeoTIFF or PNG. If the
-colours include transparency there will be 4 channels (RGBA) rather than
-3.</p>
+<code><a href="../reference/image_pal.html">image_stars()</a></code> for packages raster and stars
+(<code><a href="../reference/image_pal.html">image_raster()</a></code> also works with a ‘SpatRaster’ from terra),
+so we can emulate a given plot effect and save it as a data object, and
+this can be easily written out to image formats such as GeoTIFF or PNG.
+If the colours include transparency there will be 4 channels (RGBA)
+rather than 3.</p>
 </div>
 <div class="section level3">
 <h3 id="image-matrices">Image matrices<a class="anchor" aria-label="anchor" href="#image-matrices"></a>
