@@ -5,18 +5,20 @@
 \alias{bathyDeepPal}
 \title{Bathymetry}
 \usage{
-bathy_deep_pal(x, palette = FALSE, alpha = 1, ...)
+bathy_deep_pal(x, palette = FALSE, alpha = 1, ..., values)
 
 bathyDeepPal(x, palette = FALSE, alpha = 1, ...)
 }
 \arguments{
-\item{x}{a vector of data values or a single num (n)}
+\item{x}{a vector of data values, or a single number (n)}
 
 \item{palette}{logical, if \code{TRUE} return a list with matching colours and values}
 
 \item{alpha}{value in 0,1 to specify opacity}
 
 \item{...}{currently ignored}
+
+\item{values}{data values, always matched to colours even if there is only one (use instead of \code{x})}
 }
 \value{
 colours, palette, or function, see Details
@@ -33,8 +35,9 @@ The palette functions operate in 3 modes:
 \item palette, \code{bathy_deep_pal(palette = TRUE)} returns the full palette and breaks
 }
 
-A single number is always 'n colours', so to get the colour of one data value use
-the palette and breaks. With no arguments a function to generate n colours is returned.
+A single number for \code{x} is always 'n colours'. For data that might have only one value use
+\code{values}, or the shortcut \code{I()}, so \code{bathy_deep_pal(values = -3000)} and \code{bathy_deep_pal(I(-3000))} both return the colour
+for -3000. With no arguments a function to generate n colours is returned.
 
 Derived from maps created in Matlab by Emmanuel Laurenceau.
 }

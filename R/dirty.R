@@ -31,24 +31,27 @@
 #' - data, `dirty_pal(c(-4000, -2000, 100))` returns colours for 3 elevations
 #' - palette, `dirty_pal(palette = TRUE)` returns the full palette and breaks
 #'
-#' A single number is always 'n colours', so to get the colour of one data value use
-#' the palette and breaks. With no arguments a function to generate n colours is returned.
+#' A single number for `x` is always 'n colours'. For data that might have only one value use
+#' `values`, or the shortcut `I()`, so `dirty_pal(values = -3000)` and `dirty_pal(I(-3000))` both return the colour
+#' for -3000. With no arguments a function to generate n colours is returned.
 #'
 #' The palette spans -8000 to 1000 metres, values outside that range clamp to
 #' the end colours.
-#' @param x a vector of data values or a single num (n)
+#' @param x a vector of data values, or a single number (n)
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param alpha 0 to 1 for transparency
+#' @param values data values, always matched to colours even if there is only one (use instead of `x`)
 #'
 #' @return colours, palette, or function, see Details
 #' @export
 #'
 #' @examples
 #' dirty_pal(seq(-8000, 0, length.out = 10))
-dirty_pal <- function(x, palette = FALSE, alpha = 1) {
+dirty_pal <- function(x, palette = FALSE, alpha = 1, values) {
   p <- .dirty_pal()
   d <- .densify_pal(p$value, rgb(p$red, p$green, p$blue, maxColorValue = 255))
-  abs_pal(x, palette = palette, alpha = alpha, breaks = d$breaks, cols = d$cols)
+  abs_pal(x, palette = palette, alpha = alpha, breaks = d$breaks, cols = d$cols,
+          values = values)
 }
 
 dirty_image <- function(x, alpha = 1) {

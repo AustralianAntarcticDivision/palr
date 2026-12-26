@@ -20,7 +20,9 @@ The absolute palettes `sst_pal()`, `chl_pal()`, `ice_pal()`,
 and each works in three ways:
 
 - `ice_pal(n)` returns n colours from the palette
-- `ice_pal(data)` returns the right colour for values in `data`
+- `ice_pal(data)` returns the right colour for values in `data` (use
+  `ice_pal(values = data)` or `ice_pal(I(data))` if there might be only
+  one)
 - `ice_pal(palette = TRUE)` returns the entire palette, with colours
   `cols` and intervals `breaks`
 
