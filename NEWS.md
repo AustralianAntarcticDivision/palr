@@ -31,6 +31,10 @@
  formatted properly. Improved the documentation of the example data and the
  absolute palettes, and added new functions to the README and vignette.
 
+* `image_raster()`, `image_pal()` and `image_hex()` now work with a 'SpatRaster'
+ from the terra package. `image_raster()` returns a 'SpatRaster' with its RGB layers
+ set. Raster objects from the raster package work as before.
+
 # palr 0.5.0
 
 * Fixed a long-standing bug in `sst_pal()`, `chl_pal()`, `ice_pal()`, and

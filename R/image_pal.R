@@ -18,6 +18,12 @@
 #' return 4 channels (RGBA) rather than 3, and missing values (or those outside `breaks` or `zlim`)
 #' are fully transparent.
 #'
+#' A 'SpatRaster' from the 'terra' package works in `image_pal()` and `image_raster()`, using the first
+#' layer. `image_pal()` returns colours in cell order (or a 'nativeRaster' if `native = TRUE`), and
+#' `image_raster()` returns a 'SpatRaster' with its RGB (or RGBA) layers set, so that `terra::plot()`
+#' shows the colours. To write that to a byte GeoTIFF use
+#' `terra::writeRaster(x, filename, datatype = "INT1U", NAflag = NA)`, otherwise 255 is treated as missing.
+#'
 #' With `native = TRUE` `image_pal()` returns a 'nativeRaster', a compact form that is fast to plot with
 #' [graphics::rasterImage()] or [grid::grid.raster()] and can be written by 'png'. In this case `x` must be a
 #' matrix, and is oriented in the way that `rasterImage()` does it, the first row of the matrix is
@@ -45,7 +51,13 @@
 #' im <- image_pal(volcano, native = TRUE)
 #' plot(NA, xlim = c(0, ncol(volcano)), ylim = c(0, nrow(volcano)), asp = 1)
 #' rasterImage(im, 0, 0, ncol(volcano), nrow(volcano))
+#'
+#' if (requireNamespace("terra", quietly = TRUE)) {
+#'   r <- terra::rast(volcano)
+#'   terra::plot(image_raster(r, col = hcl.colors(64)))
+#' }
 image_pal <- function(x, col, ..., breaks = NULL, n = NULL, zlim = NULL, native = FALSE) {
+  if (.is_spatraster(x)) x <- if (native) .spatraster_matrix(x) else .spatraster_values(x)
   if (native && !is.matrix(x)) stop("'x' must be a matrix for 'native = TRUE'")
   cols <- .image_cols(col, breaks = breaks, n = n)
   idx <- .image_index(x, length(cols), breaks = breaks, zlim = zlim)
@@ -117,6 +129,11 @@ image_pal <- function(x, col, ..., breaks = NULL, n = NULL, zlim = NULL, native 
 #' @name image_pal
 #' @export
 image_raster <- function(x, col, ..., breaks = NULL, n = NULL, zlim = NULL) {
+  if (.is_spatraster(x)) {
+    cols <- .image_cols(col, breaks = breaks, n = n)
+    idx <- .image_index(.spatraster_values(x), length(cols), breaks = breaks, zlim = zlim)
+    return(.spatraster_rgb(x, .image_channels(cols, idx)))
+  }
   if (!requireNamespace("raster", quietly = TRUE)) stop("raster package is required for 'image_raster()'")
   ## for matrix input
   if (is.matrix(x)) {
