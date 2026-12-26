@@ -21,7 +21,10 @@
 #' as-is, within 0 to 255 is divided by 255, anything else is rescaled by the
 #' finite range of the colour bands jointly (so hue relationships are
 #' preserved); an alpha band is scaled independently. Constant (zero-range)
-#' data maps to the middle of the palette. 'zlim' anchors the palette to an
+#' data maps to the middle of the palette. Values map to 'col' in the same way as
+#' in [image_pal()] and [graphics::image()], so with 'breaks' a value equal to a
+#' break is in the interval below it, and values outside the breaks map to 'na.col'.
+#' 'zlim' anchors the palette to an
 #' absolute range and values outside it map to 'na.col'; 'zlim' is ignored
 #' with a warning for multi-band input. 'alpha' is a constant (or recycled)
 #' opacity multiplier from 0 to 1 applied on top of any existing alpha.
@@ -121,18 +124,19 @@ image_hex <- function(x, col = NULL, breaks = NULL, zlim = NULL,
 
   if (is.null(breaks)) {
     rg <- if (!is.null(zlim) && all(is.finite(zlim))) zlim else range(vals[ok])
-    if (!(diff(rg) > 0)) rg <- rg + c(-0.5, 0.5)  ## constant data
-    breaks <- seq(rg[1L], rg[2L], length.out = length(col) + 1L)
+    ## same as image_pal()
+    idx <- .image_index(vals, length(col), zlim = rg)
   } else {
     breaks <- sort(breaks)
     if ((length(breaks) - 1L) != length(col)) {
       ## colorRampPalette() drops alpha unless asked
       col <- grDevices::colorRampPalette(col, alpha = .has_alpha(col))(length(breaks) - 1L)
     }
+    ## as image() does, intervals are closed on the right and include the lowest
+    idx <- .bincode(vals, breaks, right = TRUE, include.lowest = TRUE)
   }
-  idx <- findInterval(vals, breaks, all.inside = TRUE)
   out <- col[idx]
-  out[!ok] <- na.col
+  out[!ok | is.na(idx)] <- na.col
   matrix(out, dm[1L], dm[2L])
 }
 

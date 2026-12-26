@@ -1,5 +1,11 @@
 # palr dev
 
+* `image_hex()` now maps values to colours in the same way as `image_pal()` and
+ graphics::image(). Values outside `breaks` are `na.col` (they were given the end
+ colours), and a value equal to a break is in the interval below it, not above.
+ To keep colours for all values use lower and higher end breaks, or limit the
+ values first.
+
 * `sst_pal()` and `chl_pal()` now match colours to data in the same way as NASA did
  for their 8-bit images (the 'smigen' program), 251 colours from -2 to 45 for
  SST, and in log10 from 0.01 to 20 for chlorophyll-a. The colours themselves are

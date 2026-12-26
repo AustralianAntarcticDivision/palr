@@ -1,4 +1,5 @@
-## shared test corpus with the ximage package (to_hex there, image_hex here)
+## shared test corpus with the ximage package (to_hex there, image_hex here),
+## except that values outside 'breaks' were clamped in ximage 0.2.0
 to_hex <- palr::image_hex
 
 test_that("numeric matrix maps to a hex matrix of the same shape", {
@@ -32,11 +33,10 @@ test_that("breaks bin values, colours interpolate to fit (issue 10)", {
               breaks = c(0, 1, 2, 10))
   expect_length(unique(as.vector(h)), 3L)
   expect_identical(h[1, 2], h[2, 2])
-  ## values outside user breaks clamp to the end bins
-  h <- to_hex(matrix(c(-5, 50), 1), col = c("black", "gray", "white"),
-              breaks = c(0, 1, 2, 10))
-  expect_identical(h[1, 1], "black")
-  expect_identical(h[1, 2], "white")
+  ## values outside user breaks are missing, as in image()
+  h <- to_hex(matrix(c(-5, 0, 1, 2, 10, 50), 1), col = c("black", "gray", "white"),
+              breaks = c(0, 1, 2, 10), na.col = "green")
+  expect_identical(as.vector(h), c("green", "black", "black", "gray", "white", "green"))
 })
 
 test_that("zlim anchors the palette and masks outside values", {
@@ -142,4 +142,24 @@ test_that("depth-1 arrays with a single row or column work", {
     v <- seq_len(prod(dm))
     expect_identical(to_hex(array(v, c(dm, 1L))), to_hex(matrix(v, dm[1L], dm[2L])))
   }
+})
+
+test_that("image_hex and image_pal give the same colours", {
+  same <- function(x, col, ...) {
+    p <- image_pal(as.vector(x), col, ...)
+    p[is.na(p)] <- "transparent"
+    expect_identical(as.vector(image_hex(x, col, ...)), p)
+  }
+  m <- volcano
+  m[c(1, 100, 200)] <- c(NA, Inf, -Inf)
+  for (n in c(1, 2, 3, 12, 64)) {
+    cols <- hcl.colors(n)
+    same(m, cols)
+    same(m, cols, zlim = c(120, 160))
+    same(m, cols, zlim = c(160, 120))
+    ## integer data, so many values are equal to a break
+    same(m, cols, breaks = seq(100, 180, length.out = n + 1))
+    same(matrix(5, 2, 2), cols)
+  }
+  same(matrix(0:9, 2), hcl.colors(3))
 })
