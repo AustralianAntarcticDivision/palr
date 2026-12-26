@@ -47,7 +47,7 @@ the range NA, NA.
 ``` r
 
 sstcols <- sst_pal(palette = TRUE)
-image(oisst, col = sstcols$cols, zlim = range(sstcols$breaks))
+image(oisst, col = sstcols$cols, breaks = c(sstcols$breaks, 45))
 ```
 
 ![](palr_files/figure-html/unnamed-chunk-3-1.png)

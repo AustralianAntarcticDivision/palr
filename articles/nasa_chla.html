@@ -69,8 +69,10 @@
 <p>We need to plot satellite remote sensing chlorophyll-a data with the
 NASA palette and a correct scale.</p>
 <p>The R package <em>palr</em> contains a function to return the
-required colours and values, but it contains a large maximum value to
-account for large possible summary values.</p>
+required colours and values. The colours are NASA’s, and they are
+matched to values in the same way as their 8-bit images: 251 colours
+evenly spaced in log10 from 0.01 to 20, with values outside that range
+given the end colours.</p>
 <p>We specify a maximum range on the values, and plot the scale in two
 different ways.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">

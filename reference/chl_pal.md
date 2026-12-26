@@ -42,13 +42,26 @@ missing and `palette` is `FALSE` then a function is returned that will
 generate n evenly spaced colours from the palette, as per
 [`colorRampPalette`](https://rdrr.io/r/grDevices/colorRamp.html).
 
-Data are chlorophyll-a concentration in mg/m^3, and the breaks are not
-evenly spaced (they are close to logarithmic).
+Data are chlorophyll-a concentration in mg/m^3, the palette is from 0.01
+to 20 and values outside that range get the end colours (0.01 and below
+is black).
+
+The colours are from NASA ocean colour, matched to data as in their
+'smigen' program for 8-bit images. There are 251 colours evenly spaced
+in log10 from 0.01 to 20, and the last 5 of the original 256 are not
+included as they are not used for data (the very last is black, for
+missing values). The palette `breaks` are the lowest value of each
+colour, except the first which is near zero so that it includes all low
+values. For the same colours with
+[`graphics::image()`](https://rdrr.io/r/graphics/image.html) add an
+upper limit, a large one to include all high values,
+`breaks = c(pal$breaks, 1000)`.
 
 ## References
 
 Derived from a file once found at
-'http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt'
+'http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt' (a copy is in
+the Internet Archive).
 
 ## Examples
 
@@ -59,5 +72,5 @@ plot(1:10, col = chl_pal(10))
 ## store the full palette and work with values and colours
 pal <- chl_pal(palette = TRUE)
 ## the standard full palette
-image(t(chl[nrow(chl):1, ]), breaks = pal$breaks, col = pal$cols[-1])
+image(t(chl[nrow(chl):1, ]), breaks = c(pal$breaks, 1000), col = pal$cols)
 ```
