@@ -8,6 +8,8 @@
  point error. For example, a factor with 24 levels now gets 24 different colours
  from a palette of 24.
 
+* `mk_timePal()` no longer fails when `x` contains missing date-times.
+
 * `image_pal()` now includes the lowest value in breaks, matching
     graphics::image() (#14, thanks @M-Colley). 
 
