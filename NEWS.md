@@ -1,5 +1,17 @@
 # palr dev
 
+* `sst_pal()` and `chl_pal()` now match colours to data in the same way as NASA did
+ for their 8-bit images (the 'smigen' program), 251 colours from -2 to 45 for
+ SST, and in log10 from 0.01 to 20 for chlorophyll-a. The colours themselves are
+ unchanged, but:
+    - the colour of a data value might change slightly, usually by one or two
+      steps of the palette.
+    - `sst_pal(n)` and `chl_pal(n)` no longer end in black, which is NASA's
+      colour for missing data.
+    - with `palette = TRUE` there are 251 breaks and colours, there were 256.
+    - the example for `chl_pal()` with `image()` used the wrong colour for each
+      interval. Use `image(x, col = pal$cols, breaks = c(pal$breaks, 1000))`.
+
 * `stretch_log()` and `stretch_sqrt()` with `lim` now give the same result for the
  same value whatever the rest of the data is. The automatic offset was taken from
  the data, it is now from `lim`. A negative lower `lim` no longer fails.

@@ -27,12 +27,12 @@ Created using scripts in data-raw/ using the \code{raadtools} package.
 dim(oisst)
 sst <- sst_pal(palette = TRUE)
 image(seq(140, 180, length.out = nrow(oisst) + 1), seq(-65, -30, length.out = ncol(oisst) + 1),
-      oisst, col = sst$cols, zlim = range(sst$breaks), useRaster = TRUE,
+      oisst, col = sst$cols, breaks = c(sst$breaks, 45), useRaster = TRUE,
       xlab = "", ylab = "")
 
 dim(chl)
 pal <- chl_pal(palette = TRUE)
-image(t(chl[nrow(chl):1, ]), col = pal$cols[-1], breaks = pal$breaks)
+image(t(chl[nrow(chl):1, ]), col = pal$cols, breaks = c(pal$breaks, 1000))
 }
 \references{
 Reynolds, et al. (2007) Daily High-resolution Blended Analyses. Available from
