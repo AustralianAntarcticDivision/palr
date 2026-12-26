@@ -11,6 +11,9 @@
 #' integer), and a character matrix of colours (passed through, with NA
 #' replaced by 'na.col').
 #'
+#' A 'SpatRaster' from the 'terra' package is treated as a matrix (1 layer) or
+#' an array (2 to 4 layers).
+#'
 #' Behaviour guarantees:
 #'
 #' Non-finite values (NA, NaN, Inf) always map to 'na.col'. Colour scaling for
@@ -26,7 +29,7 @@
 #' Use the stretch functions ([stretch_linear()] and friends) to normalize
 #' high dynamic range data before colour mapping.
 #'
-#' @param x matrix or array of image data (see Details)
+#' @param x matrix or array of image data, or a 'SpatRaster' (see Details)
 #' @param col colours to map to, a vector or a function
 #' @param breaks numeric breakpoints for the colours
 #' @param zlim absolute data range for the palette (single-band only)
@@ -47,6 +50,12 @@
 #' rasterImage(image_hex(volcano, col = grDevices::hcl.colors(64)), 0, 0, 1, 1)
 image_hex <- function(x, col = NULL, breaks = NULL, zlim = NULL,
                       alpha = NULL, na.col = "transparent") {
+  if (.is_spatraster(x)) {
+    nl <- terra::nlyr(x)
+    ## before reading values
+    if (nl > 4L) stop(sprintf("cannot interpret %i bands as image data (expected 1-4)", as.integer(nl)))
+    x <- if (nl == 1L) .spatraster_matrix(x) else terra::as.array(x)
+  }
   if (is.raw(x)) {
     x <- array(as.integer(x), dim(x))
   }

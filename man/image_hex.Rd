@@ -14,7 +14,7 @@ image_hex(
 )
 }
 \arguments{
-\item{x}{matrix or array of image data (see Details)}
+\item{x}{matrix or array of image data, or a 'SpatRaster' (see Details)}
 
 \item{col}{colours to map to, a vector or a function}
 
@@ -41,6 +41,9 @@ a 3D array with 1 band (treated as a matrix), 2 bands (grey + alpha),
 3 bands (RGB), or 4 bands (RGBA), a raw matrix or array (converted to
 integer), and a character matrix of colours (passed through, with NA
 replaced by 'na.col').
+
+A 'SpatRaster' from the 'terra' package is treated as a matrix (1 layer) or
+an array (2 to 4 layers).
 
 Behaviour guarantees:
 

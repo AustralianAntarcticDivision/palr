@@ -53,6 +53,12 @@ If any of the colours in the palette are not fully opaque then \code{image_raste
 return 4 channels (RGBA) rather than 3, and missing values (or those outside \code{breaks} or \code{zlim})
 are fully transparent.
 
+A 'SpatRaster' from the 'terra' package works in \code{image_pal()} and \code{image_raster()}, using the first
+layer. \code{image_pal()} returns colours in cell order (or a 'nativeRaster' if \code{native = TRUE}), and
+\code{image_raster()} returns a 'SpatRaster' with its RGB (or RGBA) layers set, so that \code{terra::plot()}
+shows the colours. To write that to a byte GeoTIFF use
+\code{terra::writeRaster(x, filename, datatype = "INT1U", NAflag = NA)}, otherwise 255 is treated as missing.
+
 With \code{native = TRUE} \code{image_pal()} returns a 'nativeRaster', a compact form that is fast to plot with
 \code{\link[graphics:rasterImage]{graphics::rasterImage()}} or \code{\link[grid:grid.raster]{grid::grid.raster()}} and can be written by 'png'. In this case \code{x} must be a
 matrix, and is oriented in the way that \code{rasterImage()} does it, the first row of the matrix is
@@ -67,4 +73,9 @@ points(vals, pch  = ".") ## zlim excluded some of the range
 im <- image_pal(volcano, native = TRUE)
 plot(NA, xlim = c(0, ncol(volcano)), ylim = c(0, nrow(volcano)), asp = 1)
 rasterImage(im, 0, 0, ncol(volcano), nrow(volcano))
+
+if (requireNamespace("terra", quietly = TRUE)) {
+  r <- terra::rast(volcano)
+  terra::plot(image_raster(r, col = hcl.colors(64)))
+}
 }

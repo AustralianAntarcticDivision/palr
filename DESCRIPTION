@@ -25,7 +25,8 @@ Suggests:
     raster,
     testthat (>= 3.0.0),
     covr,
-    stars
+    stars,
+    terra
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 License: GPL-3
