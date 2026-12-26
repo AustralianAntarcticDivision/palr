@@ -12,6 +12,11 @@
     - the example for `chl_pal()` with `image()` used the wrong colour for each
       interval. Use `image(x, col = pal$cols, breaks = c(pal$breaks, 1000))`.
 
+* The absolute palettes `sst_pal()`, `chl_pal()`, `ice_pal()`, `bathy_deep_pal()`,
+ and `dirty_pal()` can now give the colour of a single data value, with the new
+ argument `values` or with `I()`. For example `sst_pal(values = 15)` or
+ `sst_pal(I(15))`, while `sst_pal(15)` is still 15 colours.
+
 * `stretch_log()` and `stretch_sqrt()` with `lim` now give the same result for the
  same value whatever the rest of the data is. The automatic offset was taken from
  the data, it is now from `lim`. A negative lower `lim` no longer fails.

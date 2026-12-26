@@ -5,16 +5,18 @@
 \alias{chlPal}
 \title{Ocean colour palette for chlorophyll-a}
 \usage{
-chl_pal(x, palette = FALSE, alpha = 1)
+chl_pal(x, palette = FALSE, alpha = 1, values)
 
 chlPal(x, palette = FALSE, alpha = 1, ...)
 }
 \arguments{
-\item{x}{a vector of data values or a single number}
+\item{x}{a vector of data values, or a single number (n)}
 
 \item{palette}{logical, if \code{TRUE} return a list with matching colours and values}
 
 \item{alpha}{value in 0,1 to specify opacity}
+
+\item{values}{data values, always matched to colours even if there is only one (use instead of \code{x})}
 
 \item{...}{currently unused}
 }
@@ -33,6 +35,10 @@ and these are returned. If \code{x} is missing and \code{palette}
 is \code{FALSE} then a function is returned that will generate n
 evenly spaced colours from the palette, as per
 \code{\link{colorRampPalette}}.
+
+A single number for \code{x} is always 'n colours'. For data that might have only one value use
+\code{values}, or the shortcut \code{I()}, so \code{chl_pal(values = 0.5)} and \code{chl_pal(I(0.5))} both return the colour
+for 0.5.
 
 Data are chlorophyll-a concentration in mg/m^3, the palette is from 0.01 to 20 and values
 outside that range get the end colours (0.01 and below is black).

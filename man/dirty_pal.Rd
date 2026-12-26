@@ -4,14 +4,16 @@
 \alias{dirty_pal}
 \title{Bathymetry palette, absolute for global use}
 \usage{
-dirty_pal(x, palette = FALSE, alpha = 1)
+dirty_pal(x, palette = FALSE, alpha = 1, values)
 }
 \arguments{
-\item{x}{a vector of data values or a single num (n)}
+\item{x}{a vector of data values, or a single number (n)}
 
 \item{palette}{logical, if \code{TRUE} return a list with matching colours and values}
 
 \item{alpha}{0 to 1 for transparency}
+
+\item{values}{data values, always matched to colours even if there is only one (use instead of \code{x})}
 }
 \value{
 colours, palette, or function, see Details
@@ -27,8 +29,9 @@ The palette functions operate in 3 modes:
 \item palette, \code{dirty_pal(palette = TRUE)} returns the full palette and breaks
 }
 
-A single number is always 'n colours', so to get the colour of one data value use
-the palette and breaks. With no arguments a function to generate n colours is returned.
+A single number for \code{x} is always 'n colours'. For data that might have only one value use
+\code{values}, or the shortcut \code{I()}, so \code{dirty_pal(values = -3000)} and \code{dirty_pal(I(-3000))} both return the colour
+for -3000. With no arguments a function to generate n colours is returned.
 
 The palette spans -8000 to 1000 metres, values outside that range clamp to
 the end colours.

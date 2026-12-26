@@ -16,17 +16,27 @@ hexalpha <- function(a) {
 ## 'breaks' and 'cols' are parallel vectors of data values and colours.
 ## Implements the three modes documented on each palette function:
 ##   pal(n)              n colours from the ramp
-##   pal(data)           colours matched to data values (length preserved,
+##   pal(values = data), pal(I(data)), or pal(data) if length is not 1
+##                       colours matched to data values (length preserved,
 ##                       values below the first break clamp to the first
 ##                       colour, values above the last break clamp to the
 ##                       last colour, missing values return NA)
 ##   pal(palette = TRUE) list of breaks and cols
 ##   pal()               a colorRampPalette function
-abs_pal <- function(x, palette = FALSE, alpha = 1, breaks, cols) {
+abs_pal <- function(x, palette = FALSE, alpha = 1, breaks, cols, values) {
   cols <- paste0(cols, .alpha_hex(alpha))
   if (palette) return(list(breaks = breaks, cols = cols))
+  is_data <- !missing(values)
+  if (is_data) {
+    if (!missing(x)) stop("use only one of 'x' or 'values'", call. = FALSE)
+    x <- values
+  }
   if (missing(x)) return(colorRampPalette(cols, alpha = TRUE))
-  if (length(x) == 1L) {
+  if (length(x) == 1L && !is_data && !inherits(x, "AsIs")) {
+    if (!is.finite(x) || x < 0) {
+      stop("a single number is the number of colours, for the colour of a data value use 'values = x' or 'I(x)'",
+           call. = FALSE)
+    }
     return(colorRampPalette(cols, alpha = TRUE)(x))
   }
   idx <- pmax(1L, findInterval(x, breaks))
@@ -345,16 +355,18 @@ col2hex <- function(x, alpha = 1) {
 #' - data, `ice_pal(c(10, 50, 100))` returns colours for 3 ice concentrations
 #' - palette, `ice_pal(palette = TRUE)` returns the full palette and breaks
 #'
-#' A single number is always 'n colours', so to get the colour of one data value use
-#' the palette and breaks. With no arguments a function to generate n colours is returned.
+#' A single number for `x` is always 'n colours'. For data that might have only one value use
+#' `values`, or the shortcut `I()`, so `ice_pal(values = 50)` and `ice_pal(I(50))` both return the colour
+#' for 50. With no arguments a function to generate n colours is returned.
 #'
 #' Data are sea ice concentration in percent, from 0 to 100, values outside that range
 #' get the end colours.
-#' @param x a vector of data values or a single num (n)
+#' @param x a vector of data values, or a single number (n)
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param alpha value in 0,1 to specify opacity
 #' @param ... currently ignored
 #' @param amsre use old AMSRE colours (`FALSE` by default)
+#' @param values data values, always matched to colours even if there is only one (use instead of `x`)
 #' @references AMSRE colours derived from 'http://www.iup.uni-bremen.de/seaice/amsr/',
 #'  NSIDC colours (the default) extracted from the NSIDC GeoTIFF colour table in data-raw/.
 #' @return colours, palette, or function, see Details
@@ -370,11 +382,12 @@ col2hex <- function(x, alpha = 1) {
 #' main = sprintf("NSIDC ice %s", format(raster::getZ(r))))
 #' }
 #' }
-ice_pal <- function(x, palette = FALSE, alpha = 1, ..., amsre = FALSE) {
+ice_pal <- function(x, palette = FALSE, alpha = 1, ..., amsre = FALSE, values) {
 
   if (amsre) cols <- head(.amsrecols(), 201) else cols <- .nsidc_colours
  breaks <- seq(0, 100, length = length(cols))
-  abs_pal(x, palette = palette, alpha = alpha, breaks = breaks, cols = cols)
+  abs_pal(x, palette = palette, alpha = alpha, breaks = breaks, cols = cols,
+          values = values)
 
 }
 
@@ -403,8 +416,9 @@ icePal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' - data, `sst_pal(c(0, 10, 20))` returns colours for 3 temperatures
 #' - palette, `sst_pal(palette = TRUE)` returns the full palette and breaks
 #'
-#' A single number is always 'n colours', so to get the colour of one data value use
-#' the palette and breaks. With no arguments a function to generate n colours is returned.
+#' A single number for `x` is always 'n colours'. For data that might have only one value use
+#' `values`, or the shortcut `I()`, so `sst_pal(values = 15)` and `sst_pal(I(15))` both return the colour
+#' for 15. With no arguments a function to generate n colours is returned.
 #'
 #' Data are temperature in degrees Celsius, the palette is from -2 to 45 and values outside
 #' that range get the end colours.
@@ -414,10 +428,11 @@ icePal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' 256 are not included as they are not used for data (the very last is black, for missing
 #' values). The palette `breaks` are the lowest value of each colour, so for the
 #' same colours with [graphics::image()] add an upper limit, `breaks = c(pal$breaks, 45)`.
-#' @param x a vector of data values or a single number
+#' @param x a vector of data values, or a single number (n)
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param alpha value in 0,1 to specify opacity
 #' @param ... currently ignored
+#' @param values data values, always matched to colours even if there is only one (use instead of `x`)
 #' @references Derived from a file once found at 'http://oceancolor.gsfc.nasa.gov/DOCS/palette_sst.txt'
 #'  (a copy is in the Internet Archive).
 #' @return colours, palette, or function, see Details
@@ -426,7 +441,10 @@ icePal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' data(oisst)
 #' sstcols <- sst_pal(palette = TRUE)
 #' image(oisst, col = sstcols$cols, breaks = c(sstcols$breaks, 45))
-sst_pal <- function(x, palette = FALSE, alpha = 1, ...) {
+#' ## 15 colours, and the colour of 15 degrees
+#' sst_pal(15)
+#' sst_pal(values = 15)
+sst_pal <- function(x, palette = FALSE, alpha = 1, ..., values) {
   ##pal <- read.table("http://oceancolor.gsfc.nasa.gov/DOCS/palette_sst.txt", header = TRUE, colClasses = "integer", comment.char = "")
   ##cols <- rgb(pal[,2], pal[,3], pal[,4], maxColorValue = 255)
   ##dput(cols)
@@ -475,7 +493,8 @@ sst_pal <- function(x, palette = FALSE, alpha = 1, ...) {
             "#C8C5C5", "#CAC8C9", "#CCCCCC", "#000000")
 
   p <- .smigen_pal(cols, -2, 45)
-  abs_pal(x, palette = palette, alpha = alpha, breaks = p$breaks, cols = p$cols)
+  abs_pal(x, palette = palette, alpha = alpha, breaks = p$breaks, cols = p$cols,
+          values = values)
 
 }
 
@@ -498,6 +517,10 @@ sstPal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' evenly spaced colours from the palette, as per
 #' \code{\link{colorRampPalette}}.
 #'
+#' A single number for `x` is always 'n colours'. For data that might have only one value use
+#' `values`, or the shortcut `I()`, so `chl_pal(values = 0.5)` and `chl_pal(I(0.5))` both return the colour
+#' for 0.5.
+#'
 #' Data are chlorophyll-a concentration in mg/m^3, the palette is from 0.01 to 20 and values
 #' outside that range get the end colours (0.01 and below is black).
 #'
@@ -509,10 +532,11 @@ sstPal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' [graphics::image()] add an upper limit, a large one to include all high values,
 #' `breaks = c(pal$breaks, 1000)`.
 #' @title Ocean colour palette for chlorophyll-a
-#' @param x a vector of data values or a single number
+#' @param x a vector of data values, or a single number (n)
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param ... currently unused
 #' @param alpha value in 0,1 to specify opacity
+#' @param values data values, always matched to colours even if there is only one (use instead of `x`)
 #' @references Derived from a file once found at 'http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt'
 #'  (a copy is in the Internet Archive).
 #' @return colours, palette, or function, see Details
@@ -524,7 +548,7 @@ sstPal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' pal <- chl_pal(palette = TRUE)
 #' ## the standard full palette
 #' image(t(chl[nrow(chl):1, ]), breaks = c(pal$breaks, 1000), col = pal$cols)
-chl_pal <- function(x, palette = FALSE, alpha = 1) {
+chl_pal <- function(x, palette = FALSE, alpha = 1, values) {
 
   ##pal <- read.table("http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt", header = TRUE, colClasses = "integer", comment.char = "")
   ##cols <- rgb(pal[,2], pal[,3], pal[,4], maxColorValue = 255)
@@ -576,7 +600,8 @@ chl_pal <- function(x, palette = FALSE, alpha = 1) {
 
   p <- .smigen_pal(cols, 0.01, 20, log = TRUE)
   p$breaks[1L] <- sqrt(.Machine$double.eps)  ## all low values, but still positive for log
-  abs_pal(x, palette = palette, alpha = alpha, breaks = p$breaks, cols = p$cols)
+  abs_pal(x, palette = palette, alpha = alpha, breaks = p$breaks, cols = p$cols,
+          values = values)
 
 }
 

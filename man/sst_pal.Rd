@@ -5,18 +5,20 @@
 \alias{sstPal}
 \title{SST colours}
 \usage{
-sst_pal(x, palette = FALSE, alpha = 1, ...)
+sst_pal(x, palette = FALSE, alpha = 1, ..., values)
 
 sstPal(x, palette = FALSE, alpha = 1, ...)
 }
 \arguments{
-\item{x}{a vector of data values or a single number}
+\item{x}{a vector of data values, or a single number (n)}
 
 \item{palette}{logical, if \code{TRUE} return a list with matching colours and values}
 
 \item{alpha}{value in 0,1 to specify opacity}
 
 \item{...}{currently ignored}
+
+\item{values}{data values, always matched to colours even if there is only one (use instead of \code{x})}
 }
 \value{
 colours, palette, or function, see Details
@@ -32,8 +34,9 @@ The palette functions operate in 3 modes:
 \item palette, \code{sst_pal(palette = TRUE)} returns the full palette and breaks
 }
 
-A single number is always 'n colours', so to get the colour of one data value use
-the palette and breaks. With no arguments a function to generate n colours is returned.
+A single number for \code{x} is always 'n colours'. For data that might have only one value use
+\code{values}, or the shortcut \code{I()}, so \code{sst_pal(values = 15)} and \code{sst_pal(I(15))} both return the colour
+for 15. With no arguments a function to generate n colours is returned.
 
 Data are temperature in degrees Celsius, the palette is from -2 to 45 and values outside
 that range get the end colours.
@@ -48,6 +51,9 @@ same colours with \code{\link[graphics:image]{graphics::image()}} add an upper l
 data(oisst)
 sstcols <- sst_pal(palette = TRUE)
 image(oisst, col = sstcols$cols, breaks = c(sstcols$breaks, 45))
+## 15 colours, and the colour of 15 degrees
+sst_pal(15)
+sst_pal(values = 15)
 }
 \references{
 Derived from a file once found at 'http://oceancolor.gsfc.nasa.gov/DOCS/palette_sst.txt'
