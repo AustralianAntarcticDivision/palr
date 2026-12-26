@@ -157,3 +157,24 @@ test_that("stretch_log auto offset shifts minimum to zero", {
   expect_equal(stretch_log(c(0, 1, 10), offset = NULL),
                stretch_log(c(0, 1, 10), offset = 0))
 })
+
+test_that("lim is independent of the data for the transformed stretches", {
+  for (f in list(stretch_log, stretch_sqrt)) {
+    expected <- f(c(0, 5, 10), lim = c(0, 10))[2]
+    expect_equal(f(c(5, -1), lim = c(0, 10)), c(expected, 0))
+    expect_equal(f(c(5, -50, 99), lim = c(0, 10)), c(expected, 0, 1))
+    ## negative lower limit
+    expect_equal(f(c(-9, -5, 10), lim = c(-5, 10)), c(0, 0, 1))
+    expect_equal(f(c(2, -5), lim = c(-5, 10))[1], f(c(2, -99), lim = c(-5, 10))[1])
+    ## an explicit offset that doesn't reach zero
+    expect_no_warning(s <- f(c(-5, 0, 10), lim = c(-5, 10), offset = 0))
+    expect_equal(s, c(0, 0, 1))
+    ## missing, infinite, and shape
+    m <- matrix(c(-3, NA, Inf, 10, -1, 0), 2)
+    expect_equal(f(m, lim = c(0, 10)), matrix(c(0, NA, NA, 1, 0, 0), 2))
+    expect_equal(suppressWarnings(f(c(-Inf, 0, 10), lim = c(0, 10))), c(NA, 0, 1))
+  }
+  ## log1p is valid down to -1, so these limits are used as given
+  expect_equal(stretch_log(c(-0.5, 0, 1), lim = c(-0.5, 1), offset = 0),
+               (log1p(c(-0.5, 0, 1)) - log1p(-0.5)) / (log1p(1) - log1p(-0.5)))
+})

@@ -26,7 +26,8 @@ mesh_pal(
 
 \item{n}{optionally used to specify density of colours from \code{col} (ignored if \code{breaks} is set)}
 
-\item{zlim}{numeric range to clamp values to an absolute scale (ignored if \code{breaks} is set)}
+\item{zlim}{numeric range to clamp values to an absolute scale (ignored if \code{breaks} is set),
+in either order, and date-times if \code{x} is}
 
 \item{meshColor}{one of "vertices", "faces", or "edges", if \code{NULL} the value
 stored in the mesh is used, or "vertices" if there isn't one}

@@ -10,7 +10,7 @@ d_pal(x, pal = hcl.colors(84))
 data_pal(x, pal = hcl.colors(84))
 }
 \arguments{
-\item{x}{data vector, maybe be numeric or character}
+\item{x}{data vector, may be numeric, character, factor, or date-times}
 
 \item{pal}{palette, may be colours or a function}
 }

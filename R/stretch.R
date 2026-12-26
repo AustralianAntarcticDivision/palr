@@ -42,7 +42,8 @@
 #'   'c(0, 3000)' (for `stretch_log()` and `stretch_sqrt()` this is given on
 #'   the original data scale and transformed internally)
 #' @param offset numeric offset added before the log or sqrt transform. If `NULL`
-#'   (default), auto-detected so that all values are non-negative.
+#'   (default), auto-detected so that all values are non-negative, from 'lim' if
+#'   that is set and otherwise from the data.
 #' @param n number of bins for histogram equalisation (default 256)
 #'
 #' @return numeric vector, matrix, or array matching the input, with values in
@@ -99,22 +100,26 @@ stretch_linear <- function(x, low = 0.02, high = 0.98, lim = NULL) {
 #' @name stretch_linear
 #' @export
 stretch_log <- function(x, low = 0.02, high = 0.98, offset = NULL, lim = NULL) {
-  if (is.null(offset)) {
-    mn <- suppressWarnings(min(x[is.finite(x)]))
-    offset <- if (is.finite(mn) && mn < 0) -mn else 0
+  if (is.null(offset)) offset <- .auto_offset(if (is.null(lim)) x else lim)
+  if (!is.null(lim)) {
+    lim <- range(lim) + offset
+    ## an explicit offset might not reach valid values for log1p
+    if (isTRUE(lim[1L] <= -1)) lim <- pmax(0, lim)
+    x <- .clamp(x, lim - offset)
+    lim <- log1p(lim)
   }
-  if (!is.null(lim)) lim <- log1p(range(lim) + offset)
   stretch_linear(log1p(x + offset), low, high, lim = lim)
 }
 
 #' @name stretch_linear
 #' @export
 stretch_sqrt <- function(x, low = 0.02, high = 0.98, offset = NULL, lim = NULL) {
-  if (is.null(offset)) {
-    mn <- suppressWarnings(min(x[is.finite(x)]))
-    offset <- if (is.finite(mn) && mn < 0) -mn else 0
+  if (is.null(offset)) offset <- .auto_offset(if (is.null(lim)) x else lim)
+  if (!is.null(lim)) {
+    lim <- pmax(0, range(lim) + offset)
+    x <- .clamp(x, lim - offset)
+    lim <- sqrt(lim)
   }
-  if (!is.null(lim)) lim <- sqrt(pmax(0, range(lim) + offset))
   stretch_linear(sqrt(x + offset), low, high, lim = lim)
 }
 
@@ -136,6 +141,19 @@ stretch_histeq <- function(x, n = 256) {
   out[!ok] <- NA_real_
   dim(out) <- dm
   out
+}
+
+## shift that makes all values non-negative
+.auto_offset <- function(x) {
+  mn <- suppressWarnings(min(x[is.finite(x)]))
+  if (is.finite(mn) && mn < 0) -mn else 0
+}
+
+## clamp finite values to a range, missing and infinite values are left alone
+.clamp <- function(x, lim) {
+  x[is.finite(x) & x < lim[1L]] <- lim[1L]
+  x[is.finite(x) & x > lim[2L]] <- lim[2L]
+  x
 }
 
 ## all-missing input: same shape, all NA

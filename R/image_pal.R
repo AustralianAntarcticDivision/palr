@@ -22,12 +22,13 @@
 #' [graphics::rasterImage()] or [grid::grid.raster()] and can be written by 'png'. In this case `x` must be a
 #' matrix, and is oriented in the way that `rasterImage()` does it, the first row of the matrix is
 #' the top row of the image (not the orientation used by `image()`). Missing values are transparent.
-#' @param x numeric values, raster object (single layer only) or stars object (single variable, 2D array only)
+#' @param x numeric values or date-times, raster object (single layer only) or stars object (single variable, 2D array only)
 #' @param col function to generate colours, or a vector of hex colours
 #' @param ... ignored
 #' @param breaks optionally used to specify colour mapping
 #' @param n optionally used to specify density of colours from `col` (ignored if `breaks` is set)
-#' @param zlim numeric range to clamp values to an absolute scale (ignored if `breaks` is set)
+#' @param zlim numeric range to clamp values to an absolute scale (ignored if `breaks` is set),
+#' in either order, and date-times if `x` is
 #' @param native if `TRUE` return a 'nativeRaster' (`x` must be a matrix), default is `FALSE`
 #' @return for `image_pal()` a vector of hex colours (or a 'nativeRaster' if `native = TRUE`), for
 #' `image_raster` and `image_stars` a raster or stars object with 3 channel RGB, or 4 channel RGBA if the
@@ -79,6 +80,14 @@ image_pal <- function(x, col, ..., breaks = NULL, n = NULL, zlim = NULL, native 
   if (!is.null(breaks)) {
     return(cut(x, breaks, include.lowest = TRUE, labels = FALSE))
   }
+  if (!is.null(zlim)) {
+    if (.is_datetime(x) != .is_datetime(zlim)) {
+      stop("'zlim' must be date-times if 'x' is, and only then")
+    }
+    if (inherits(x, "difftime") && inherits(zlim, "difftime")) units(zlim) <- units(x)
+    zlim <- range(.datetime_number(zlim))
+  }
+  x <- .datetime_number(x)
   if (is.null(zlim)) zlim <- range(x, finite = TRUE)
   if (!(diff(zlim) > 0)) zlim <- zlim + c(-0.5, 0.5)  ## constant data
   ## --- logic taken from graphics::image.default 2019-11-07

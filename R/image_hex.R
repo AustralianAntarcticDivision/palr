@@ -71,7 +71,7 @@ image_hex <- function(x, col = NULL, breaks = NULL, zlim = NULL,
   nbands <- if (length(dm) == 2L) 1L else dm[3L]
 
   if (nbands == 1L) {
-    if (length(dm) == 3L) x <- x[, , 1L, drop = TRUE]
+    if (length(dm) == 3L) x <- matrix(x, dm[1L], dm[2L])
     out <- .map_palette(x, col = col, breaks = breaks, zlim = zlim,
                         na.col = na.col)
     return(.apply_alpha(out, alpha, na.col))
@@ -117,7 +117,8 @@ image_hex <- function(x, col = NULL, breaks = NULL, zlim = NULL,
   } else {
     breaks <- sort(breaks)
     if ((length(breaks) - 1L) != length(col)) {
-      col <- grDevices::colorRampPalette(col)(length(breaks) - 1L)
+      ## colorRampPalette() drops alpha unless asked
+      col <- grDevices::colorRampPalette(col, alpha = .has_alpha(col))(length(breaks) - 1L)
     }
   }
   idx <- findInterval(vals, breaks, all.inside = TRUE)

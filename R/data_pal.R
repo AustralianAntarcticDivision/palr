@@ -7,7 +7,7 @@
 #'
 #' [data_pal()] is an alias of [d_pal()].
 #'
-#' @param x data vector, maybe be numeric or character
+#' @param x data vector, may be numeric, character, factor, or date-times
 #' @param pal palette, may be colours or a function
 #'
 #' @return character string of hex colours
@@ -27,6 +27,7 @@ d_pal <- function(x, pal = hcl.colors(84)) {
   if (is.factor(x)) {
     x <- as.integer(x)
   }
+  x <- .datetime_number(x)
   bad <- !is.finite(x)
   if (length(x[!bad]) < 1) {
     message("no valid values in 'x'")

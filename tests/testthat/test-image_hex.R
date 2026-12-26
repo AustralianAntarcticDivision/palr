@@ -127,3 +127,19 @@ test_that("unsupported inputs error clearly", {
   expect_error(to_hex(array(1, c(2, 2, 2, 2))))
   expect_error(to_hex(array(1, c(2, 2, 5))))
 })
+
+test_that("transparency is kept when colours are interpolated to fit breaks", {
+  cols <- c("#FF000080", "#0000FF80")
+  h <- to_hex(matrix(c(0.5, 1.5, 2.5), 1), col = cols, breaks = 0:3)
+  expect_identical(as.vector(h), c("#FF000080", "#7F007F80", "#0000FF80"))
+  ## opaque is still without alpha
+  h <- to_hex(matrix(c(0.5, 1.5, 2.5), 1), col = c("red", "blue"), breaks = 0:3)
+  expect_true(all(nchar(h) == 7))
+})
+
+test_that("depth-1 arrays with a single row or column work", {
+  for (dm in list(c(1L, 3L), c(3L, 1L), c(1L, 1L))) {
+    v <- seq_len(prod(dm))
+    expect_identical(to_hex(array(v, c(dm, 1L))), to_hex(matrix(v, dm[1L], dm[2L])))
+  }
+})
