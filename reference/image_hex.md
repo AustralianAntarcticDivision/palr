@@ -67,11 +67,16 @@ for multi-band data is autodetected per image: data within 0 to 1 is
 used as-is, within 0 to 255 is divided by 255, anything else is rescaled
 by the finite range of the colour bands jointly (so hue relationships
 are preserved); an alpha band is scaled independently. Constant
-(zero-range) data maps to the middle of the palette. 'zlim' anchors the
-palette to an absolute range and values outside it map to 'na.col';
-'zlim' is ignored with a warning for multi-band input. 'alpha' is a
-constant (or recycled) opacity multiplier from 0 to 1 applied on top of
-any existing alpha.
+(zero-range) data maps to the middle of the palette. Values map to 'col'
+in the same way as in
+[`image_pal()`](https://australianantarcticdivision.github.io/palr/reference/image_pal.md)
+and [`graphics::image()`](https://rdrr.io/r/graphics/image.html), so
+with 'breaks' a value equal to a break is in the interval below it, and
+values outside the breaks map to 'na.col'. 'zlim' anchors the palette to
+an absolute range and values outside it map to 'na.col'; 'zlim' is
+ignored with a warning for multi-band input. 'alpha' is a constant (or
+recycled) opacity multiplier from 0 to 1 applied on top of any existing
+alpha.
 
 Use the stretch functions
 ([`stretch_linear()`](https://australianantarcticdivision.github.io/palr/reference/stretch_linear.md)
