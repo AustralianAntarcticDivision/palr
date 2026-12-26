@@ -27,13 +27,13 @@ d_pal <- function(x, pal = hcl.colors(84)) {
   if (is.factor(x)) {
     x <- as.integer(x)
   }
-  bad <- is.na(x)
+  bad <- !is.finite(x)
   if (length(x[!bad]) < 1) {
     message("no valid values in 'x'")
     return(rep(NA_character_, length(x)))
   }
   if (length(x) == 1) {
-    if (is.na(x)) return(NA_character_)
+    if (bad) return(NA_character_)
     return(pal[1L])
   }
   if (sum(!bad) == 1) {
@@ -41,7 +41,7 @@ d_pal <- function(x, pal = hcl.colors(84)) {
     out[bad] <- NA
     return(out)
   }
-  rg <- range(x, na.rm = TRUE)
+  rg <- range(x, finite = TRUE)
   if (!(diff(rg) > 0)) {
     ## constant data maps to the middle of the palette
     out <- rep(pal[ceiling(length(pal) / 2)], length(x))

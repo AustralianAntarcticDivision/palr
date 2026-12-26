@@ -1,5 +1,9 @@
 # palr dev
 
+* `image_pal()`, `image_raster()`, `image_stars()`, `mesh_pal()` and `d_pal()`
+ now take the data range from the finite values. `Inf` and `-Inf` are `NA` in
+ the result and no longer change the colours of the other values.
+
 * `image_pal()` now includes the lowest value in breaks, matching
     graphics::image() (#14, thanks @M-Colley). 
 
