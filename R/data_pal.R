@@ -49,7 +49,8 @@ d_pal <- function(x, pal = hcl.colors(84)) {
     return(out)
   }
   xx <- (x - rg[1L]) / diff(rg)
-  pal[xx * (length(pal) - 1) + 1]
+  ## the offset absorbs floating point error, as in graphics::image.default
+  pal[xx * (length(pal) - 1) + 1 + 1e-07]
 }
 
 #' @name d_pal
