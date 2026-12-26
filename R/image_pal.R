@@ -90,6 +90,12 @@ image_pal <- function(x, col, ..., breaks = NULL, n = NULL, zlim = NULL, native 
 ## index of each value into 'nc' colours, NA if missing or out of range
 .image_index <- function(x, nc, breaks = NULL, zlim = NULL) {
   if (!is.null(breaks)) {
+    ## cut() fails for time differences, so use numbers in the units of 'x'
+    if (inherits(x, "difftime") && !.is_datetime(breaks)) {
+      if (inherits(breaks, "difftime")) units(breaks) <- units(x)
+      x <- .datetime_number(x)
+      breaks <- .datetime_number(breaks)
+    }
     return(cut(x, breaks, include.lowest = TRUE, labels = FALSE))
   }
   if (!is.null(zlim)) {
