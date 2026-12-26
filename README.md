@@ -46,7 +46,7 @@ For example, real temperatures with the right colours:
 ``` r
 library(palr)
 sst <- sst_pal(palette = TRUE)
-image(oisst, col = sst$cols, zlim = range(sst$breaks), axes = FALSE)
+image(oisst, col = sst$cols, breaks = c(sst$breaks, 45), axes = FALSE)
 ```
 
 <img src="man/figures/README-sst-1.png" alt="Sea surface temperature around south-east Australia and New Zealand"  />

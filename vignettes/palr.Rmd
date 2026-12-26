@@ -46,7 +46,7 @@ The default plot uses colours provided by the base package, but we have SST data
 
 ```{r}
 sstcols <- sst_pal(palette = TRUE)
-image(oisst, col = sstcols$cols, zlim = range(sstcols$breaks))
+image(oisst, col = sstcols$cols, breaks = c(sstcols$breaks, 45))
 ```
 
 Because we have the palette colours and data in an absolute palette we can also plot other data correctly to scale. 

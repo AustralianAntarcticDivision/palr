@@ -33,6 +33,20 @@ abs_pal <- function(x, palette = FALSE, alpha = 1, breaks, cols) {
   cols[idx]
 }
 
+## Scaling of NASA's 256 colour tables to data, as their 'smigen' program does it for
+## 8-bit mapped images:
+##   index = floor((x - min) / ((max - min) / 250) + 0.5)    (log10 of all, for "log")
+## so 0-250 are data (clamped to the range), 251-254 are not used for data, and 255 is
+## missing data (black). Breaks are the lowest value of each colour, for findInterval().
+.smigen_pal <- function(cols, min, max, log = FALSE) {
+  index <- 0:250
+  lim <- if (log) log10(c(min, max)) else c(min, max)
+  breaks <- lim[1L] + (index - 0.5) * diff(lim) / 250
+  if (log) breaks <- 10^breaks
+  breaks[1L] <- min
+  list(breaks = breaks, cols = cols[index + 1L])
+}
+
 .nsidc_colmap <- function() {
   list(val = 0:255, col = c("#00008B", "#00008B", "#00008B", "#00008B", 
                             "#00008B", "#00008B", "#00008B", "#00008B", "#00008B", "#00008B", 
@@ -392,24 +406,30 @@ icePal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' A single number is always 'n colours', so to get the colour of one data value use
 #' the palette and breaks. With no arguments a function to generate n colours is returned.
 #'
-#' Data are temperature in degrees Celsius, the palette is from -2 to 46 and values outside
+#' Data are temperature in degrees Celsius, the palette is from -2 to 45 and values outside
 #' that range get the end colours.
+#'
+#' The colours are from NASA ocean colour, matched to data as in their 'smigen' program for
+#' 8-bit images. There are 251 colours evenly spaced from -2 to 45, and the last 5 of the original
+#' 256 are not included as they are not used for data (the very last is black, for missing
+#' values). The palette `breaks` are the lowest value of each colour, so for the
+#' same colours with [graphics::image()] add an upper limit, `breaks = c(pal$breaks, 45)`.
 #' @param x a vector of data values or a single number
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param alpha value in 0,1 to specify opacity
 #' @param ... currently ignored
 #' @references Derived from a file once found at 'http://oceancolor.gsfc.nasa.gov/DOCS/palette_sst.txt'
+#'  (a copy is in the Internet Archive).
 #' @return colours, palette, or function, see Details
 #' @export
 #' @examples
 #' data(oisst)
 #' sstcols <- sst_pal(palette = TRUE)
-#' image(oisst, col = sstcols$cols, zlim = range(sstcols$breaks))
+#' image(oisst, col = sstcols$cols, breaks = c(sstcols$breaks, 45))
 sst_pal <- function(x, palette = FALSE, alpha = 1, ...) {
   ##pal <- read.table("http://oceancolor.gsfc.nasa.gov/DOCS/palette_sst.txt", header = TRUE, colClasses = "integer", comment.char = "")
   ##cols <- rgb(pal[,2], pal[,3], pal[,4], maxColorValue = 255)
   ##dput(cols)
-  breaks <- seq(-2, 46, length = 256)
   cols <- c("#5B0A76", "#63098B", "#7007AB", "#7C07CA", "#8207DF", "#8007EA",
             "#7807EE", "#6E07EE", "#6407EF", "#5807EF", "#4907EF", "#3607EF",
             "#2208EE", "#1208EC", "#0B08E9", "#0808E4", "#0808E0", "#0808DD",
@@ -454,7 +474,8 @@ sst_pal <- function(x, palette = FALSE, alpha = 1, ...) {
             "#BEAEAE", "#BFB2B2", "#C1B6B6", "#C3B9B9", "#C5BDBD", "#C7C0C1",
             "#C8C5C5", "#CAC8C9", "#CCCCCC", "#000000")
 
-  abs_pal(x, palette = palette, alpha = alpha, breaks = breaks, cols = cols)
+  p <- .smigen_pal(cols, -2, 45)
+  abs_pal(x, palette = palette, alpha = alpha, breaks = p$breaks, cols = p$cols)
 
 }
 
@@ -477,14 +498,23 @@ sstPal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' evenly spaced colours from the palette, as per
 #' \code{\link{colorRampPalette}}.
 #'
-#' Data are chlorophyll-a concentration in mg/m^3, and the breaks are not evenly spaced
-#' (they are close to logarithmic).
+#' Data are chlorophyll-a concentration in mg/m^3, the palette is from 0.01 to 20 and values
+#' outside that range get the end colours (0.01 and below is black).
+#'
+#' The colours are from NASA ocean colour, matched to data as in their 'smigen' program for
+#' 8-bit images. There are 251 colours evenly spaced in log10 from 0.01 to 20, and the last 5 of the
+#' original 256 are not included as they are not used for data (the very last is black, for
+#' missing values). The palette `breaks` are the lowest value of each colour, except the
+#' first which is near zero so that it includes all low values. For the same colours with
+#' [graphics::image()] add an upper limit, a large one to include all high values,
+#' `breaks = c(pal$breaks, 1000)`.
 #' @title Ocean colour palette for chlorophyll-a
 #' @param x a vector of data values or a single number
 #' @param palette logical, if \code{TRUE} return a list with matching colours and values
 #' @param ... currently unused
 #' @param alpha value in 0,1 to specify opacity
 #' @references Derived from a file once found at 'http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt'
+#'  (a copy is in the Internet Archive).
 #' @return colours, palette, or function, see Details
 #' @export
 #' @examples
@@ -493,15 +523,12 @@ sstPal <- function(x, palette = FALSE, alpha = 1, ...) {
 #' ## store the full palette and work with values and colours
 #' pal <- chl_pal(palette = TRUE)
 #' ## the standard full palette
-#' image(t(chl[nrow(chl):1, ]), breaks = pal$breaks, col = pal$cols[-1])
+#' image(t(chl[nrow(chl):1, ]), breaks = c(pal$breaks, 1000), col = pal$cols)
 chl_pal <- function(x, palette = FALSE, alpha = 1) {
 
   ##pal <- read.table("http://oceancolor.gsfc.nasa.gov/DOCS/palette_chl_etc.txt", header = TRUE, colClasses = "integer", comment.char = "")
   ##cols <- rgb(pal[,2], pal[,3], pal[,4], maxColorValue = 255)
   ##dput(cols)
-  ##  breaks <-  c(0, exp(round(seq(-4.6, 4.1, length = 255), digits = 2)))
-  breaks <- c(sqrt( .Machine$double.eps), 10^seq(-2, log10(20), length  = 254), 1000)
-
 
   cols <- c("#000000", "#90006F", "#8D0072", "#8A0075", "#870078", "#84007B",
             "#81007E", "#7E0081", "#7B0084", "#780087", "#75008A", "#72008D",
@@ -547,7 +574,9 @@ chl_pal <- function(x, palette = FALSE, alpha = 1) {
             "#910000", "#8C0000", "#870000", "#820000", "#7D0000", "#780000",
             "#730000", "#6E0000", "#690000", "#000000")
 
-  abs_pal(x, palette = palette, alpha = alpha, breaks = breaks, cols = cols)
+  p <- .smigen_pal(cols, 0.01, 20, log = TRUE)
+  p$breaks[1L] <- sqrt(.Machine$double.eps)  ## all low values, but still positive for log
+  abs_pal(x, palette = palette, alpha = alpha, breaks = p$breaks, cols = p$cols)
 
 }
 
