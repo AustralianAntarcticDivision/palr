@@ -13,7 +13,7 @@ image_raster(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 image_stars(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 }
 \arguments{
-\item{x}{numeric values, raster object (single layer only) or stars object (single variable, 2D array only)}
+\item{x}{numeric values or date-times, raster object (single layer only) or stars object (single variable, 2D array only)}
 
 \item{col}{function to generate colours, or a vector of hex colours}
 
@@ -23,7 +23,8 @@ image_stars(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 
 \item{n}{optionally used to specify density of colours from \code{col} (ignored if \code{breaks} is set)}
 
-\item{zlim}{numeric range to clamp values to an absolute scale (ignored if \code{breaks} is set)}
+\item{zlim}{numeric range to clamp values to an absolute scale (ignored if \code{breaks} is set),
+in either order, and date-times if \code{x} is}
 
 \item{native}{if \code{TRUE} return a 'nativeRaster' (\code{x} must be a matrix), default is \code{FALSE}}
 }

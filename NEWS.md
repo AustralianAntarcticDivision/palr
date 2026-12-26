@@ -1,5 +1,18 @@
 # palr dev
 
+* `stretch_log()` and `stretch_sqrt()` with `lim` now give the same result for the
+ same value whatever the rest of the data is. The automatic offset was taken from
+ the data, it is now from `lim`. A negative lower `lim` no longer fails.
+
+* `image_hex()` keeps transparency in `col` when colours are interpolated to fit
+ `breaks`, and no longer fails for 1-band arrays with a single row or column.
+
+* `d_pal()` and `image_pal()` now work with dates, date-times, and time differences,
+ `image_pal()` also with date-time `zlim`.
+
+* `image_pal()` now accepts `zlim` in either order, as `image_hex()` does. Reversed
+ limits gave wrong colours.
+
 * `image_pal()`, `image_raster()`, `image_stars()`, `mesh_pal()` and `d_pal()`
  now take the data range from the finite values. `Inf` and `-Inf` are `NA` in
  the result and no longer change the colours of the other values.

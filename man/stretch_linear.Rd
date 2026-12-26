@@ -26,7 +26,8 @@ stretch_histeq(x, n = 256)
 the original data scale and transformed internally)}
 
 \item{offset}{numeric offset added before the log or sqrt transform. If \code{NULL}
-(default), auto-detected so that all values are non-negative.}
+(default), auto-detected so that all values are non-negative, from 'lim' if
+that is set and otherwise from the data.}
 
 \item{n}{number of bins for histogram equalisation (default 256)}
 }

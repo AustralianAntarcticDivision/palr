@@ -31,3 +31,29 @@ test_that("infinite values do not change the colours of finite values", {
   expect_identical(d_pal(x, cols), c(NA, cols, NA))
   expect_identical(d_pal(Inf, cols), NA_character_)
 })
+
+test_that("dates, date-times and time differences map like numbers", {
+  cols <- c("#000000", "#777777", "#FFFFFF")
+  dates <- as.Date("2020-01-01") + c(0, 1, NA, 2)
+  expected <- cols[c(1, 2, NA, 3)]
+  for (x in list(dates, as.POSIXct(dates), as.POSIXlt(dates), dates - dates[1])) {
+    expect_identical(d_pal(x, cols), expected)
+    expect_identical(image_pal(x, cols), expected)
+  }
+  ## zlim may be either date class
+  zlim <- as.Date(c("2020-01-01", "2020-01-02"))
+  expect_identical(image_pal(dates, cols, zlim = zlim), cols[c(1, 3, NA, NA)])
+  expect_identical(image_pal(dates, cols, zlim = as.POSIXct(zlim)), cols[c(1, 3, NA, NA)])
+  expect_error(image_pal(dates, cols, zlim = c(0, 1)), "date-times")
+  expect_error(image_pal(1:3, cols, zlim = zlim), "date-times")
+  ## time differences with zlim in other units, or as numbers
+  hrs <- as.difftime(0:2, units = "hours")
+  expect_identical(image_pal(hrs, cols, zlim = as.difftime(c(0, 120), units = "mins")), cols)
+  expect_identical(image_pal(hrs, cols, zlim = c(0, 2)), cols)
+})
+
+test_that("zlim may be in either order", {
+  cols <- hcl.colors(10)
+  expect_identical(image_pal(volcano, cols, zlim = c(170, 100)),
+                   image_pal(volcano, cols, zlim = c(100, 170)))
+})
