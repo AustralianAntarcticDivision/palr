@@ -22,3 +22,12 @@ test_that("constant data maps to a colour, not NA", {
   ic <- image_pal(rep(3, 5))
   expect_true(all(!is.na(ic)))
 })
+
+test_that("infinite values do not change the colours of finite values", {
+  x <- c(-Inf, 1, 2, 3, Inf)
+  cols <- c("#000000", "#777777", "#FFFFFF")
+
+  expect_identical(image_pal(x, cols), c(NA, cols, NA))
+  expect_identical(d_pal(x, cols), c(NA, cols, NA))
+  expect_identical(d_pal(Inf, cols), NA_character_)
+})

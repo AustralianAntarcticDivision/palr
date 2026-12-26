@@ -1,5 +1,9 @@
 # palr dev
 
+* `image_pal()`, `image_raster()`, `image_stars()`, `mesh_pal()` and `d_pal()`
+ now take the data range from the finite values. `Inf` and `-Inf` are `NA` in
+ the result and no longer change the colours of the other values.
+
 * `d_pal()` no longer gives some values the previous colour because of floating
  point error. For example, a factor with 24 levels now gets 24 different colours
  from a palette of 24.
