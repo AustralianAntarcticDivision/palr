@@ -44,7 +44,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dirty_pal</span><span class="op">(</span><span class="va">x</span>, palette <span class="op">=</span> <span class="cn">FALSE</span>, alpha <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dirty_pal</span><span class="op">(</span><span class="va">x</span>, palette <span class="op">=</span> <span class="cn">FALSE</span>, alpha <span class="op">=</span> <span class="fl">1</span>, <span class="va">values</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -52,7 +52,7 @@
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>a vector of data values or a single num (n)</p></dd>
+<dd><p>a vector of data values, or a single number (n)</p></dd>
 
 
 <dt id="arg-palette">palette<a class="anchor" aria-label="anchor" href="#arg-palette"></a></dt>
@@ -61,6 +61,10 @@
 
 <dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
 <dd><p>0 to 1 for transparency</p></dd>
+
+
+<dt id="arg-values">values<a class="anchor" aria-label="anchor" href="#arg-values"></a></dt>
+<dd><p>data values, always matched to colours even if there is only one (use instead of <code>x</code>)</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -72,8 +76,9 @@
     <p>The palette functions operate in 3 modes:</p><ul><li><p>n colours, <code>dirty_pal(6)</code> returns 6 colours from the palette</p></li>
 <li><p>data, <code>dirty_pal(c(-4000, -2000, 100))</code> returns colours for 3 elevations</p></li>
 <li><p>palette, <code>dirty_pal(palette = TRUE)</code> returns the full palette and breaks</p></li>
-</ul><p>A single number is always 'n colours', so to get the colour of one data value use
-the palette and breaks. With no arguments a function to generate n colours is returned.</p>
+</ul><p>A single number for <code>x</code> is always 'n colours'. For data that might have only one value use
+<code>values</code>, or the shortcut <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>, so <code>dirty_pal(values = -3000)</code> and <code>dirty_pal(I(-3000))</code> both return the colour
+for -3000. With no arguments a function to generate n colours is returned.</p>
 <p>The palette spans -8000 to 1000 metres, values outside that range clamp to
 the end colours.</p>
     </div>

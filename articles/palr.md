@@ -9,7 +9,8 @@ to real data values.
 There are three main ways of working with palr palette functions.
 
 - `pal(n)` returns n colours from the palette
-- `pal(data)` returns the right colour for values in `data`
+- `pal(data)` returns the right colour for values in `data` (use
+  `pal(values = data)` or `pal(I(data))` if there might be only one)
 - `pal(palette = TRUE)` returns the entire palette, with colours `cols`
   and intervals `breaks`
 

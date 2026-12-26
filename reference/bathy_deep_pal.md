@@ -5,7 +5,7 @@ Deep bathymetry colours.
 ## Usage
 
 ``` r
-bathy_deep_pal(x, palette = FALSE, alpha = 1, ...)
+bathy_deep_pal(x, palette = FALSE, alpha = 1, ..., values)
 
 bathyDeepPal(x, palette = FALSE, alpha = 1, ...)
 ```
@@ -14,7 +14,7 @@ bathyDeepPal(x, palette = FALSE, alpha = 1, ...)
 
 - x:
 
-  a vector of data values or a single num (n)
+  a vector of data values, or a single number (n)
 
 - palette:
 
@@ -27,6 +27,11 @@ bathyDeepPal(x, palette = FALSE, alpha = 1, ...)
 - ...:
 
   currently ignored
+
+- values:
+
+  data values, always matched to colours even if there is only one (use
+  instead of `x`)
 
 ## Value
 
@@ -45,9 +50,12 @@ functions operate in 3 modes:
 - palette, `bathy_deep_pal(palette = TRUE)` returns the full palette and
   breaks
 
-A single number is always 'n colours', so to get the colour of one data
-value use the palette and breaks. With no arguments a function to
-generate n colours is returned.
+A single number for `x` is always 'n colours'. For data that might have
+only one value use `values`, or the shortcut
+[`I()`](https://rdrr.io/r/base/AsIs.html), so
+`bathy_deep_pal(values = -3000)` and `bathy_deep_pal(I(-3000))` both
+return the colour for -3000. With no arguments a function to generate n
+colours is returned.
 
 Derived from maps created in Matlab by Emmanuel Laurenceau.
 

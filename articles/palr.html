@@ -78,8 +78,8 @@ to real data values.</p>
 <code>pal(n)</code> returns n colours from the palette</li>
 <li>
 <code>pal(data)</code> returns the right colour for values in
-<code>data</code>
-</li>
+<code>data</code> (use <code>pal(values = data)</code> or
+<code>pal(I(data))</code> if there might be only one)</li>
 <li>
 <code>pal(palette = TRUE)</code> returns the entire palette, with
 colours <code>cols</code> and intervals <code>breaks</code>

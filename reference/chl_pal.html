@@ -44,7 +44,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">chl_pal</span><span class="op">(</span><span class="va">x</span>, palette <span class="op">=</span> <span class="cn">FALSE</span>, alpha <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">chl_pal</span><span class="op">(</span><span class="va">x</span>, palette <span class="op">=</span> <span class="cn">FALSE</span>, alpha <span class="op">=</span> <span class="fl">1</span>, <span class="va">values</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">chlPal</span><span class="op">(</span><span class="va">x</span>, palette <span class="op">=</span> <span class="cn">FALSE</span>, alpha <span class="op">=</span> <span class="fl">1</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -54,7 +54,7 @@
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>a vector of data values or a single number</p></dd>
+<dd><p>a vector of data values, or a single number (n)</p></dd>
 
 
 <dt id="arg-palette">palette<a class="anchor" aria-label="anchor" href="#arg-palette"></a></dt>
@@ -63,6 +63,10 @@
 
 <dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
 <dd><p>value in 0,1 to specify opacity</p></dd>
+
+
+<dt id="arg-values">values<a class="anchor" aria-label="anchor" href="#arg-values"></a></dt>
+<dd><p>data values, always matched to colours even if there is only one (use instead of <code>x</code>)</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -83,6 +87,9 @@ and these are returned. If <code>x</code> is missing and <code>palette</code>
 is <code>FALSE</code> then a function is returned that will generate n
 evenly spaced colours from the palette, as per
 <code><a href="https://rdrr.io/r/grDevices/colorRamp.html" class="external-link">colorRampPalette</a></code>.</p>
+<p>A single number for <code>x</code> is always 'n colours'. For data that might have only one value use
+<code>values</code>, or the shortcut <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>, so <code>chl_pal(values = 0.5)</code> and <code>chl_pal(I(0.5))</code> both return the colour
+for 0.5.</p>
 <p>Data are chlorophyll-a concentration in mg/m^3, the palette is from 0.01 to 20 and values
 outside that range get the end colours (0.01 and below is black).</p>
 <p>The colours are from NASA ocean colour, matched to data as in their 'smigen' program for

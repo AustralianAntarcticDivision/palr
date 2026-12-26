@@ -5,7 +5,7 @@ Colours for sea ice.
 ## Usage
 
 ``` r
-ice_pal(x, palette = FALSE, alpha = 1, ..., amsre = FALSE)
+ice_pal(x, palette = FALSE, alpha = 1, ..., amsre = FALSE, values)
 
 icePal(x, palette = FALSE, alpha = 1, ...)
 ```
@@ -14,7 +14,7 @@ icePal(x, palette = FALSE, alpha = 1, ...)
 
 - x:
 
-  a vector of data values or a single num (n)
+  a vector of data values, or a single number (n)
 
 - palette:
 
@@ -32,6 +32,11 @@ icePal(x, palette = FALSE, alpha = 1, ...)
 
   use old AMSRE colours (`FALSE` by default)
 
+- values:
+
+  data values, always matched to colours even if there is only one (use
+  instead of `x`)
+
 ## Value
 
 colours, palette, or function, see Details
@@ -47,9 +52,11 @@ The palette functions operate in 3 modes:
 
 - palette, `ice_pal(palette = TRUE)` returns the full palette and breaks
 
-A single number is always 'n colours', so to get the colour of one data
-value use the palette and breaks. With no arguments a function to
-generate n colours is returned.
+A single number for `x` is always 'n colours'. For data that might have
+only one value use `values`, or the shortcut
+[`I()`](https://rdrr.io/r/base/AsIs.html), so `ice_pal(values = 50)` and
+`ice_pal(I(50))` both return the colour for 50. With no arguments a
+function to generate n colours is returned.
 
 Data are sea ice concentration in percent, from 0 to 100, values outside
 that range get the end colours.

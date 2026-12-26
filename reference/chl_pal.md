@@ -5,7 +5,7 @@ Ocean colour palette for chlorophyll-a.
 ## Usage
 
 ``` r
-chl_pal(x, palette = FALSE, alpha = 1)
+chl_pal(x, palette = FALSE, alpha = 1, values)
 
 chlPal(x, palette = FALSE, alpha = 1, ...)
 ```
@@ -14,7 +14,7 @@ chlPal(x, palette = FALSE, alpha = 1, ...)
 
 - x:
 
-  a vector of data values or a single number
+  a vector of data values, or a single number (n)
 
 - palette:
 
@@ -23,6 +23,11 @@ chlPal(x, palette = FALSE, alpha = 1, ...)
 - alpha:
 
   value in 0,1 to specify opacity
+
+- values:
+
+  data values, always matched to colours even if there is only one (use
+  instead of `x`)
 
 - ...:
 
@@ -41,6 +46,11 @@ for colours matching those values, and these are returned. If `x` is
 missing and `palette` is `FALSE` then a function is returned that will
 generate n evenly spaced colours from the palette, as per
 [`colorRampPalette`](https://rdrr.io/r/grDevices/colorRamp.html).
+
+A single number for `x` is always 'n colours'. For data that might have
+only one value use `values`, or the shortcut
+[`I()`](https://rdrr.io/r/base/AsIs.html), so `chl_pal(values = 0.5)`
+and `chl_pal(I(0.5))` both return the colour for 0.5.
 
 Data are chlorophyll-a concentration in mg/m^3, the palette is from 0.01
 to 20 and values outside that range get the end colours (0.01 and below

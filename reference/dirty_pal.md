@@ -5,14 +5,14 @@ From AAD underway facility (DiRT).
 ## Usage
 
 ``` r
-dirty_pal(x, palette = FALSE, alpha = 1)
+dirty_pal(x, palette = FALSE, alpha = 1, values)
 ```
 
 ## Arguments
 
 - x:
 
-  a vector of data values or a single num (n)
+  a vector of data values, or a single number (n)
 
 - palette:
 
@@ -21,6 +21,11 @@ dirty_pal(x, palette = FALSE, alpha = 1)
 - alpha:
 
   0 to 1 for transparency
+
+- values:
+
+  data values, always matched to colours even if there is only one (use
+  instead of `x`)
 
 ## Value
 
@@ -38,9 +43,12 @@ The palette functions operate in 3 modes:
 - palette, `dirty_pal(palette = TRUE)` returns the full palette and
   breaks
 
-A single number is always 'n colours', so to get the colour of one data
-value use the palette and breaks. With no arguments a function to
-generate n colours is returned.
+A single number for `x` is always 'n colours'. For data that might have
+only one value use `values`, or the shortcut
+[`I()`](https://rdrr.io/r/base/AsIs.html), so
+`dirty_pal(values = -3000)` and `dirty_pal(I(-3000))` both return the
+colour for -3000. With no arguments a function to generate n colours is
+returned.
 
 The palette spans -8000 to 1000 metres, values outside that range clamp
 to the end colours.

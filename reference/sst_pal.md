@@ -5,7 +5,7 @@ Colours for sea surface temperature.
 ## Usage
 
 ``` r
-sst_pal(x, palette = FALSE, alpha = 1, ...)
+sst_pal(x, palette = FALSE, alpha = 1, ..., values)
 
 sstPal(x, palette = FALSE, alpha = 1, ...)
 ```
@@ -14,7 +14,7 @@ sstPal(x, palette = FALSE, alpha = 1, ...)
 
 - x:
 
-  a vector of data values or a single number
+  a vector of data values, or a single number (n)
 
 - palette:
 
@@ -27,6 +27,11 @@ sstPal(x, palette = FALSE, alpha = 1, ...)
 - ...:
 
   currently ignored
+
+- values:
+
+  data values, always matched to colours even if there is only one (use
+  instead of `x`)
 
 ## Value
 
@@ -42,9 +47,11 @@ The palette functions operate in 3 modes:
 
 - palette, `sst_pal(palette = TRUE)` returns the full palette and breaks
 
-A single number is always 'n colours', so to get the colour of one data
-value use the palette and breaks. With no arguments a function to
-generate n colours is returned.
+A single number for `x` is always 'n colours'. For data that might have
+only one value use `values`, or the shortcut
+[`I()`](https://rdrr.io/r/base/AsIs.html), so `sst_pal(values = 15)` and
+`sst_pal(I(15))` both return the colour for 15. With no arguments a
+function to generate n colours is returned.
 
 Data are temperature in degrees Celsius, the palette is from -2 to 45
 and values outside that range get the end colours.
@@ -70,4 +77,12 @@ Internet Archive).
 data(oisst)
 sstcols <- sst_pal(palette = TRUE)
 image(oisst, col = sstcols$cols, breaks = c(sstcols$breaks, 45))
+
+## 15 colours, and the colour of 15 degrees
+sst_pal(15)
+#>  [1] "#5B0A76FF" "#0808D9FF" "#08336AFF" "#087D9EFF" "#08D2D2FF" "#08E6ADFF"
+#>  [7] "#08AE53FF" "#188D09FF" "#84D508FF" "#E0C108FF" "#DF4208FF" "#8B0808FF"
+#> [13] "#823939FF" "#A47B7BFF" "#C5BDBDFF"
+sst_pal(values = 15)
+#> [1] "#08E6A2ff"
 ```
