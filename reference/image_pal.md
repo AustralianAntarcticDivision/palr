@@ -18,8 +18,8 @@ image_stars(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 
 - x:
 
-  numeric values, raster object (single layer only) or stars object
-  (single variable, 2D array only)
+  numeric values or date-times, raster object (single layer only) or
+  stars object (single variable, 2D array only)
 
 - col:
 
@@ -41,7 +41,7 @@ image_stars(x, col, ..., breaks = NULL, n = NULL, zlim = NULL)
 - zlim:
 
   numeric range to clamp values to an absolute scale (ignored if
-  `breaks` is set)
+  `breaks` is set), in either order, and date-times if `x` is
 
 - native:
 

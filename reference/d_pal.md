@@ -15,7 +15,7 @@ data_pal(x, pal = hcl.colors(84))
 
 - x:
 
-  data vector, maybe be numeric or character
+  data vector, may be numeric, character, factor, or date-times
 
 - pal:
 

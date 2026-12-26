@@ -45,7 +45,7 @@ mesh_pal(
 - zlim:
 
   numeric range to clamp values to an absolute scale (ignored if
-  `breaks` is set)
+  `breaks` is set), in either order, and date-times if `x` is
 
 - meshColor:
 

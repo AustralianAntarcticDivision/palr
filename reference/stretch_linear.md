@@ -42,7 +42,8 @@ stretch_histeq(x, n = 256)
 - offset:
 
   numeric offset added before the log or sqrt transform. If `NULL`
-  (default), auto-detected so that all values are non-negative.
+  (default), auto-detected so that all values are non-negative, from
+  'lim' if that is set and otherwise from the data.
 
 - n:
 
