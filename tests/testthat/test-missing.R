@@ -50,6 +50,10 @@ test_that("dates, date-times and time differences map like numbers", {
   hrs <- as.difftime(0:2, units = "hours")
   expect_identical(image_pal(hrs, cols, zlim = as.difftime(c(0, 120), units = "mins")), cols)
   expect_identical(image_pal(hrs, cols, zlim = c(0, 2)), cols)
+  ## the same for breaks, a value equal to a break is in the interval below it
+  for (breaks in list(hrs, as.difftime(c(0, 60, 120), units = "mins"), 0:2)) {
+    expect_identical(image_pal(hrs, cols[1:2], breaks = breaks), cols[c(1, 1, 2)])
+  }
 })
 
 test_that("zlim may be in either order", {

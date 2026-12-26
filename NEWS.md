@@ -31,7 +31,7 @@
  `breaks`, and no longer fails for 1-band arrays with a single row or column.
 
 * `d_pal()` and `image_pal()` now work with dates, date-times, and time differences,
- `image_pal()` also with date-time `zlim`.
+ `image_pal()` also with date-time `zlim` and time difference `breaks`.
 
 * `image_pal()` now accepts `zlim` in either order, as `image_hex()` does. Reversed
  limits gave wrong colours.
